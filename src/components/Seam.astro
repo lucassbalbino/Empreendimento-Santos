@@ -1,7 +1,7 @@
 ---
 // Costura horizontal entre duas secções, sempre reta (sem cunha diagonal).
 // Linha fina e, por baixo, uma legenda a três colunas — rótulo da secção
-// seguinte | marca | ano — no idioma editorial do estudiobase2.com.
+// seguinte | marca — no idioma editorial do estudiobase2.com.
 //   variant="light" → sobre .section branca
 //   variant="alt"   → sobre .section--alt (cinza-claro)
 //   variant="dark"  → sobre .section--dark
@@ -11,7 +11,6 @@
 //                      dentro de outra .container (ex.: como eyebrow do
 //                      título, na mesma div — evita duplicar o gutter)
 const { label, variant = 'light', loose = false, i18n, class: extraClass = '', bare = false } = Astro.props;
-const year = new Date().getFullYear();
 ---
 <div class={`seam seam--${variant}${loose ? ' seam--loose' : ''}${extraClass ? ' ' + extraClass : ''}`}>
   {bare ? (
@@ -20,10 +19,9 @@ const year = new Date().getFullYear();
       <div class="seam__meta">
         <span class="seam__label" data-i18n={i18n}>{label}</span>
         <span class="seam__brand">
-          <img class="seam__logo seam__logo--ink" src="/images/logo-ams-santos-wordmark-dark.png" alt="" />
-          <img class="seam__logo seam__logo--paper" src="/images/logo-ams-santos-wordmark-light.png" alt="" />
+          <img class="seam__logo seam__logo--ink" src="/images/logo-ams-santos.png" alt="" width="580" height="700" />
+          <img class="seam__logo seam__logo--paper" src="/images/logo-ams-santos-light.png" alt="" width="580" height="700" />
         </span>
-        <span class="seam__index"><span class="seam__copy">&copy;</span>{year}</span>
       </div>
     </>
   ) : (
@@ -32,10 +30,9 @@ const year = new Date().getFullYear();
       <div class="seam__meta">
         <span class="seam__label" data-i18n={i18n}>{label}</span>
         <span class="seam__brand">
-          <img class="seam__logo seam__logo--ink" src="/images/logo-ams-santos-wordmark-dark.png" alt="" />
-          <img class="seam__logo seam__logo--paper" src="/images/logo-ams-santos-wordmark-light.png" alt="" />
+          <img class="seam__logo seam__logo--ink" src="/images/logo-ams-santos.png" alt="" width="580" height="700" />
+          <img class="seam__logo seam__logo--paper" src="/images/logo-ams-santos-light.png" alt="" width="580" height="700" />
         </span>
-        <span class="seam__index"><span class="seam__copy">&copy;</span>{year}</span>
       </div>
     </div>
   )}

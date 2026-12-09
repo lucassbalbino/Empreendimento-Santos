@@ -39,13 +39,10 @@ const concluidos = porGrupo('concluido').slice(0, 5);
   <!-- QUEM SOMOS -->
   <section class="section section--tight-bottom quemsomos">
     <div class="container">
-      <div class="quemsomos__intro">
-        <TitleSplit text={home.quemSomos.title} class="title-split--center" data-i18n="home.quemSomos.title" data-i18n-split="1" />
-      </div>
-
-      <!-- Bloco editorial: meta à esquerda (grid de dados), parágrafo único à
-           direita, alinhado à mesma linha do topo da meta e a preencher todo
-           o espaço que sobra na grelha de 12 colunas. -->
+      <!-- Bloco editorial: meta (dados) à esquerda; à direita, título por cima
+           do parágrafo e o CTA logo abaixo. A meta arranca na linha do topo do
+           título. No telemóvel o .quemsomos__body desfaz-se (display:contents)
+           e a ordem passa a título → parágrafo → meta → CTA. -->
       <div class="quemsomos__editorial">
         <div class="quemsomos__meta">
           {home.quemSomos.meta.map((m, i) => (
@@ -55,12 +52,13 @@ const concluidos = porGrupo('concluido').slice(0, 5);
             </div>
           ))}
         </div>
-        <p class="quemsomos__p" data-i18n="home.quemSomos.paragrafo">{home.quemSomos.paragrafo}</p>
-      </div>
-
-      <!-- CTA no canto inferior direito do bloco de texto, antes da imagem. -->
-      <div class="quemsomos__cta">
-        <a class="btn" href="/sobre-nos" data-i18n="home.quemSomos.botao">{home.quemSomos.botao}</a>
+        <div class="quemsomos__body">
+          <TitleSplit text={home.quemSomos.title} class="quemsomos__title" data-i18n="home.quemSomos.title" data-i18n-split="1" />
+          <p class="quemsomos__p" data-i18n="home.quemSomos.paragrafo">{home.quemSomos.paragrafo}</p>
+          <div class="quemsomos__cta">
+            <a class="btn" href="/sobre-nos" data-i18n="home.quemSomos.botao">{home.quemSomos.botao}</a>
+          </div>
+        </div>
       </div>
     </div>
     <div class="quemsomos__media reveal-rise-slow">
