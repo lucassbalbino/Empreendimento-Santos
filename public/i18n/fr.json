@@ -16,6 +16,7 @@
       "contactosLabel": "Contact",
       "newsletterLabel": "Newsletter",
       "newsletterPlaceholder": "votre.email@exemple.pt",
+      "newsletterTelefone": "+351 912 345 678",
       "newsletterConsent": "J'accepte de recevoir des actualités et communications d'Empreendimentos Santos.",
       "instagram": "Instagram",
       "facebook": "Facebook",
@@ -28,6 +29,8 @@
       "nomePlaceholder": "Votre nom",
       "email": "E-mail",
       "emailPlaceholder": "votre.email@exemple.pt",
+      "telefone": "Téléphone",
+      "telefonePlaceholder": "+351 912 345 678",
       "assunto": "Objet",
       "assuntoPlaceholder": "Sélectionnez — Objet",
       "assuntoEmpreendimentos": "Projets",
@@ -299,13 +302,13 @@
       "factos": ["Loures", "T4", "16 villas", "Vendu", "Logo Existo", "SF Properties"]
     },
     "condominio-santos-murteira-ii": {
-      "nome": "Résidence Santos — Murteira II",
+      "nome": "Résidence Casas da Murteira II",
       "tipologia": "T4 et T5",
       "unidades": "11 villas",
       "estado": "Achevé",
       "comercial": "Vendu",
       "entrega": "Achevé en 2017",
-      "resumo": "Résidence Santos, également à Murteira, avec 11 villas individuelles de plain-pied de typologie T4 et T5, avec piscine privative pour chaque unité, valorisant le patio comme élément générateur de l'espace résidentiel, favorisant l'intimité, la qualité de vie et la relation avec la lumière naturelle.",
+      "resumo": "Résidence Casas da Murteira II, avec 11 villas individuelles de plain-pied de typologie T4 et T5, avec piscine privative pour chaque unité, valorisant le patio comme élément générateur de l'espace résidentiel, favorisant l'intimité, la qualité de vie et la relation avec la lumière naturelle.",
       "factos": ["Murteira, Loures", "T4 et T5", "11 villas", "Vendu", "Logo Existo", "SF Properties"]
     },
     "condominio-santos-malhapao": {

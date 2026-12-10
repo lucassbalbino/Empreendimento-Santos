@@ -16,6 +16,7 @@
       "contactosLabel": "Contactos",
       "newsletterLabel": "Newsletter",
       "newsletterPlaceholder": "o.seu.email@exemplo.pt",
+      "newsletterTelefone": "+351 912 345 678",
       "newsletterConsent": "Aceito receber novidades e comunicações da Empreendimentos Santos.",
       "instagram": "Instagram",
       "facebook": "Facebook",
@@ -28,6 +29,8 @@
       "nomePlaceholder": "O seu nome",
       "email": "Email",
       "emailPlaceholder": "o.seu.email@exemplo.pt",
+      "telefone": "Telefone",
+      "telefonePlaceholder": "+351 912 345 678",
       "assunto": "Assunto",
       "assuntoPlaceholder": "Selecione — Assunto",
       "assuntoEmpreendimentos": "Empreendimentos",
@@ -306,13 +309,13 @@
       "factos": ["Loures", "T4", "16 moradias", "Vendido", "Logo Existo", "SF Properties"]
     },
     "condominio-santos-murteira-ii": {
-      "nome": "Condomínio Santos — Murteira II",
+      "nome": "Condomínio Casas da Murteira II",
       "tipologia": "T4 e T5",
       "unidades": "11 moradias",
       "estado": "Concluído",
       "comercial": "Vendido",
       "entrega": "Concluído em 2017",
-      "resumo": "Condomínio Santos, também na Murteira, com 11 moradias térreas isoladas de tipologia T4 e T5, com piscina privativa em cada unidade, valorizando o pátio como elemento gerador do espaço residencial, promovendo privacidade, qualidade de vida e relação com a luz natural.",
+      "resumo": "Condomínio Casas da Murteira II, com 11 moradias térreas isoladas de tipologia T4 e T5, com piscina privativa em cada unidade, valorizando o pátio como elemento gerador do espaço residencial, promovendo privacidade, qualidade de vida e relação com a luz natural.",
       "factos": ["Murteira, Loures", "T4 e T5", "11 moradias", "Vendido", "Logo Existo", "SF Properties"]
     },
     "condominio-santos-malhapao": {

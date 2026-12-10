@@ -2082,6 +2082,7 @@ body.is-equipa .contact p{ font-size:18px; }
    equivalente escuro do P11. A .25 dava 2.21:1 contra o fundo composto real
    rgb(58,49,42), abaixo dos 3:1 que a WCAG 1.4.11 pede a controlos. */
 .news{ display:flex; border-bottom:1px solid rgba(255,255,255,.42); }
+.news + .news{ margin-top:.4rem; }
 .news input{ flex:1; background:none; border:0; color:#fff; padding:.6rem 0; font-size:calc(.9rem * var(--type-scale) * var(--fk)); }
 /* Sem esta regra o placeholder herdava o cinzento do UA (~#757575), que sobre
    o fundo escuro do rodapé dá ~2.7:1. É o único campo do site sobre escuro. */

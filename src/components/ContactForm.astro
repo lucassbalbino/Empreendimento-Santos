@@ -13,6 +13,7 @@ const { title, texto, titleI18n, titleI18nTpl, textoI18n, tag = 'h2' } = Astro.p
   <form class="contact__form" onsubmit="return false">
     <div class="field"><label data-i18n="common.contactForm.nome">Nome</label><input type="text" placeholder="O seu nome" data-i18n="common.contactForm.nomePlaceholder" data-i18n-attr="placeholder"></div>
     <div class="field"><label data-i18n="common.contactForm.email">Email</label><input type="email" placeholder="o.seu.email@exemplo.pt" data-i18n="common.contactForm.emailPlaceholder" data-i18n-attr="placeholder"></div>
+    <div class="field"><label data-i18n="common.contactForm.telefone">Telefone</label><input type="tel" autocomplete="tel" placeholder="+351 912 345 678" data-i18n="common.contactForm.telefonePlaceholder" data-i18n-attr="placeholder"></div>
     <div class="field"><label data-i18n="common.contactForm.assunto">Assunto</label>
       <select>
         <option data-i18n="common.contactForm.assuntoPlaceholder">Selecione — Assunto</option>
