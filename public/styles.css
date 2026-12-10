@@ -2008,11 +2008,10 @@ body.is-equipa .contact p{ font-size:18px; }
   background:rgb(107 74 47 / .75); /* --brown a 75% */
   padding:clamp(24px,3.5vw,44px);
 }
-/* Onde a secção já é café (/contactos), a 75% o café passava por baixo e o
-   painel escurecia; o --brown cheio também ficava mais escuro que nas outras
-   páginas. Aqui leva, sólido, o tom que o painel tem sobre o papel:
-   --brown a 75% sobre --paper = rgb(144 119 98). */
-.section--dark .contact__form{ background:rgb(144 119 98); }
+/* Onde a secção já é café (/contactos) o painel não tem fundo próprio: fica
+   com o mesmo castanho de toda a secção (pedido do cliente). Os textos e as
+   linhas do painel já são claros, por isso leem-se igual sobre o café. */
+.section--dark .contact__form{ background:none; }
 .contact__form :is(.field label, .check){ color:var(--paper); }
 .contact__form :is(.field input, .field select, .field textarea){
   color:var(--paper);
