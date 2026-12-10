@@ -81,7 +81,8 @@ const empreendimentos = defineCollection({
     /** Desempate na ordenação: primeiro entre os projetos do mesmo ano. */
     destaque: z.boolean().default(false),
     /**
-     * Posição manual no bloco "Projetos futuros" do Portfólio (1 = primeiro).
+     * Posição manual no bloco do Portfólio a que o projeto pertence ("Projetos
+     * em desenvolvimento" ou "Projetos futuros"; 1 = primeiro em cada bloco).
      * Vazio = depois dos numerados, pela ordem automática (ano, destaque, nome).
      */
     ordem: opcional(z.number().int().positive()),

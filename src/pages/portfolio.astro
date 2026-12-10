@@ -10,15 +10,16 @@ import { porGrupo } from '../utils/projetos.js';
 import { urlAbsoluto } from '../utils/seo.js';
 import { listaDeImoveis } from '../utils/schema.js';
 
-// "Projetos futuros" seguem a ordem manual do campo `ordem` (1 = primeiro); os
-// que não a têm vêm depois, pela ordem automática de porGrupo (sort estável).
-const futuros = [...porGrupo('futuro')].sort(
+// Os dois blocos seguem a ordem manual do campo `ordem` (1 = primeiro, contado
+// dentro de cada bloco); os que não a têm vêm depois, pela ordem automática de
+// porGrupo (sort estável).
+const porOrdem = (grupo) => [...porGrupo(grupo)].sort(
   (a, b) => (a.ordem ?? Infinity) - (b.ordem ?? Infinity),
 );
 
 const secoes = [
-  { ...portfolio.emDesenvolvimento, i18nBase: 'portfolio.emDesenvolvimento', projetos: porGrupo('desenvolvimento') },
-  { ...portfolio.futuros, i18nBase: 'portfolio.futuros', projetos: futuros },
+  { ...portfolio.emDesenvolvimento, i18nBase: 'portfolio.emDesenvolvimento', projetos: porOrdem('desenvolvimento') },
+  { ...portfolio.futuros, i18nBase: 'portfolio.futuros', projetos: porOrdem('futuro') },
 ];
 
 // CollectionPage + ItemList: é assim que uma página de listagem se descreve.

@@ -208,8 +208,9 @@
         {
           "area": "Coordination et Gestion",
           "members": [
-            { "role": "Ingénieur civil · Coordinateur de production" },
+            { "role": "CEO" },
             { "role": "Gestion, marketing et service commercial" },
+            { "role": "Ingénieur civil · Coordinateur de production" },
             { "role": "Marketing" },
             { "role": "Assistante administrative" }
           ]
@@ -229,8 +230,8 @@
           "members": [
             { "role": "Chef de chantier général" },
             { "role": "Chef de chantier général" },
-            { "role": "Chef d'équipe coffrage" },
             { "role": "Chef de chantier général" },
+            { "role": "Chef d'équipe coffrage" },
             { "role": "Chef d'équipe ferraillage" },
             { "role": "Chef d'équipe électricité" }
           ]

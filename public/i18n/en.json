@@ -208,8 +208,9 @@
         {
           "area": "Coordination and Management",
           "members": [
-            { "role": "Civil Engineer · Production Coordinator" },
+            { "role": "CEO" },
             { "role": "Management, marketing and sales" },
+            { "role": "Civil Engineer · Production Coordinator" },
             { "role": "Marketing" },
             { "role": "Administrative Assistant" }
           ]
@@ -229,8 +230,8 @@
           "members": [
             { "role": "General Foreman" },
             { "role": "General Foreman" },
-            { "role": "Formwork Foreman" },
             { "role": "General Foreman" },
+            { "role": "Formwork Foreman" },
             { "role": "Rebar Foreman" },
             { "role": "Electrical Foreman" }
           ]

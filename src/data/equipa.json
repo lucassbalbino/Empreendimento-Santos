@@ -6,8 +6,9 @@
       {
         "area": "Coordenação e Gestão",
         "members": [
-          { "name": "João Lança", "role": "Eng. Civil · Coordenador de Produção" },
+          { "name": "António Santos", "role": "CEO" },
           { "name": "Ricardo Fontinha", "role": "Gestão, marketing e departamento comercial" },
+          { "name": "João Lança", "role": "Eng. Civil · Coordenador de Produção" },
           { "name": "Isabela Mascarenhas", "role": "Marketing" },
           { "name": "Sónia Muralha", "role": "Administrativa" }
         ]
@@ -25,10 +26,10 @@
       {
         "area": "Encarregados de Obra",
         "members": [
+          { "name": "Miguel Ferreira", "role": "Encarregado geral" },
           { "name": "Paulo Pereira", "role": "Encarregado geral" },
-          { "name": "Luís Ferreira", "role": "Encarregado geral" },
-          { "name": "Marco Anjos", "role": "Encarregado de cofragem" },
           { "name": "Pedro Mocho", "role": "Encarregado geral" },
+          { "name": "Marco Anjos", "role": "Encarregado de cofragem" },
           { "name": "Isaias Lopes", "role": "Encarregado de ferro" },
           { "name": "David Muralha", "role": "Encarregado de instalações elétricas" }
         ]

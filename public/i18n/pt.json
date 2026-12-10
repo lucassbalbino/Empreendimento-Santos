@@ -215,8 +215,9 @@
         {
           "area": "Coordenação e Gestão",
           "members": [
-            { "role": "Eng. Civil · Coordenador de Produção" },
+            { "role": "CEO" },
             { "role": "Gestão, marketing e departamento comercial" },
+            { "role": "Eng. Civil · Coordenador de Produção" },
             { "role": "Marketing" },
             { "role": "Administrativa" }
           ]
@@ -236,8 +237,8 @@
           "members": [
             { "role": "Encarregado geral" },
             { "role": "Encarregado geral" },
-            { "role": "Encarregado de cofragem" },
             { "role": "Encarregado geral" },
+            { "role": "Encarregado de cofragem" },
             { "role": "Encarregado de ferro" },
             { "role": "Encarregado de instalações elétricas" }
           ]
