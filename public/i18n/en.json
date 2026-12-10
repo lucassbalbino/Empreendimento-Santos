@@ -218,11 +218,11 @@
         {
           "area": "Architecture and Engineering",
           "members": [
+            { "role": "Electrical Engineer · Building Services and Cost Estimating" },
+            { "role": "Civil Engineer · Site Director" },
+            { "role": "Civil Engineer · Site Director" },
             { "role": "Architect · Planning and Human Resources" },
-            { "role": "Civil Engineer · Site Director" },
-            { "role": "Architect · Planning and Assistant Site Director" },
-            { "role": "Civil Engineer · Site Director" },
-            { "role": "Electrical Engineer · Building Services and Cost Estimating" }
+            { "role": "Architect · Planning and Assistant Site Director" }
           ]
         },
         {

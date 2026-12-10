@@ -16,11 +16,11 @@
       {
         "area": "Arquitetura e Engenharia",
         "members": [
-          { "name": "Rita Fontinha", "role": "Arquiteta · Preparadora e Recursos Humanos" },
-          { "name": "Alessandra Marques", "role": "Eng. Civil · Direção de obra" },
-          { "name": "Ynae Bomfim", "role": "Arquiteta · Preparação e adjunta de direção de obra" },
+          { "name": "José Garcia", "role": "Eng. Eletrotécnico · Direção de especialidades e orçamentação" },
           { "name": "Paulo Gonçalves", "role": "Eng. Civil · Direção de obra" },
-          { "name": "José Garcia", "role": "Eng. Eletrotécnico · Direção de especialidades e orçamentação" }
+          { "name": "Alessandra Marques", "role": "Eng. Civil · Direção de obra" },
+          { "name": "Rita Fontinha", "role": "Arquiteta · Preparadora e Recursos Humanos" },
+          { "name": "Ynae Bomfim", "role": "Arquiteta · Preparação e adjunta de direção de obra" }
         ]
       },
       {

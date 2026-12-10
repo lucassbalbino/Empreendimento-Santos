@@ -218,11 +218,11 @@
         {
           "area": "Architecture et Ingénierie",
           "members": [
-            { "role": "Architecte · Préparation et ressources humaines" },
-            { "role": "Ingénieure civile · Direction de chantier" },
-            { "role": "Architecte · Préparation et adjointe à la direction de chantier" },
+            { "role": "Ingénieur électrotechnicien · Direction des lots techniques et chiffrage" },
             { "role": "Ingénieur civil · Direction de chantier" },
-            { "role": "Ingénieur électrotechnicien · Direction des lots techniques et chiffrage" }
+            { "role": "Ingénieure civile · Direction de chantier" },
+            { "role": "Architecte · Préparation et ressources humaines" },
+            { "role": "Architecte · Préparation et adjointe à la direction de chantier" }
           ]
         },
         {

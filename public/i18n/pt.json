@@ -225,11 +225,11 @@
         {
           "area": "Arquitetura e Engenharia",
           "members": [
+            { "role": "Eng. Eletrotécnico · Direção de especialidades e orçamentação" },
+            { "role": "Eng. Civil · Direção de obra" },
+            { "role": "Eng. Civil · Direção de obra" },
             { "role": "Arquiteta · Preparadora e Recursos Humanos" },
-            { "role": "Eng. Civil · Direção de obra" },
-            { "role": "Arquiteta · Preparação e adjunta de direção de obra" },
-            { "role": "Eng. Civil · Direção de obra" },
-            { "role": "Eng. Eletrotécnico · Direção de especialidades e orçamentação" }
+            { "role": "Arquiteta · Preparação e adjunta de direção de obra" }
           ]
         },
         {
