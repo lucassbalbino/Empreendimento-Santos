@@ -176,7 +176,7 @@
         { "p": "Como é feita a comercialização dos imóveis?", "r": "A comercialização dos nossos imóveis é assegurada pela SF Properties, a imobiliária que integra a estrutura da nossa empresa. Com uma equipa comercial especializada, garantimos um acompanhamento próximo e personalizado, desde o primeiro contacto até à conclusão do processo de compra, proporcionando aos nossos clientes uma experiência simples, transparente e segura." }
       ]
     },
-    "contacto": { "title": "Tem interesse num dos nossos projetos?", "texto": "Fale connosco" }
+    "contacto": { "title": "Tem interesse num dos nossos projetos?", "texto": "Quer conhecer melhor um dos nossos empreendimentos, agendar uma visita ou falar sobre uma oportunidade de investimento? Deixe-nos os seus dados e a nossa equipa entra em contacto consigo com a maior brevidade." }
   },
   "sobre": {
     "hero": { "title": "Sobre Nós" },
@@ -194,18 +194,18 @@
         { "title": "Responsabilidade social", "texto": "Mais do que construir, queremos contribuir. Em cada projeto, identificamos formas de gerar impacto social, apoiando iniciativas que respondam às necessidades da comunidade envolvente e deixem uma marca positiva em cada lugar onde estamos presentes." }
       ]
     },
-    "contacto": { "title": "Tem interesse num dos nossos projetos?", "texto": "Fale connosco" }
+    "contacto": { "title": "Tem interesse num dos nossos projetos?", "texto": "Conforto, qualidade e sustentabilidade orientam cada projeto que desenvolvemos. Fale connosco sobre o empreendimento que procura e a nossa equipa responde-lhe com a maior brevidade." }
   },
   "historico": {
     "hero": { "title": "Histórico" },
     "concluidos": { "title": "20 anos a construir e a entregar", "lead": "Empreendimentos vendidos, de 2006 aos dias de hoje — dos já entregues aos que ainda estão em construção. Clique num projeto para ver os detalhes." },
-    "contacto": { "title": "Tem interesse num dos nossos projetos?", "texto": "Fale connosco" }
+    "contacto": { "title": "Tem interesse num dos nossos projetos?", "texto": "Há 20 anos que construímos e entregamos casas com a mesma exigência. Se procura a sua, fale connosco para conhecer os empreendimentos em curso e os próximos projetos." }
   },
   "portfolio": {
     "hero": { "title": "Portfólio" },
     "emDesenvolvimento": { "title": "Projetos em desenvolvimento", "lead": "Empreendimentos em construção, em comercialização ou destinados a arrendamento" },
     "futuros": { "title": "Projetos futuros", "lead": "Vários projetos em carteira, na vanguarda da inovação arquitetónica" },
-    "contacto": { "title": "Tem interesse num dos nossos projetos?", "texto": "Fale connosco" }
+    "contacto": { "title": "Tem interesse num dos nossos projetos?", "texto": "Fale connosco para pedir mais informações e plantas, ou para agendar uma visita a um dos nossos empreendimentos. A nossa equipa responde-lhe com a maior brevidade." }
   },
   "equipa": {
     "hero": { "title": "Equipa" },
@@ -254,11 +254,11 @@
         }
       ]
     },
-    "contacto": { "title": "Tem interesse num dos nossos projetos?", "texto": "Fale connosco" }
+    "contacto": { "title": "Tem interesse num dos nossos projetos?", "texto": "Por trás de cada empreendimento está a equipa que acabou de conhecer. Fale connosco sobre o projeto que procura ou sobre qualquer outra questão — respondemos a todos os pedidos com a maior brevidade." }
   },
   "contactos": {
     "hero": { "title": "Contactos" },
-    "contacto": { "title": "Tem interesse num dos nossos projetos?", "texto": "Fale connosco", "intro": "Entre em contacto connosco" },
+    "contacto": { "title": "Tem interesse num dos nossos projetos?", "texto": "Seja para conhecer um empreendimento, agendar uma visita ou esclarecer uma dúvida, preencha o formulário e a nossa equipa responde-lhe com a maior brevidade. Se preferir, ligue-nos ou escreva-nos diretamente para os contactos abaixo.", "intro": "Entre em contacto connosco" },
     "onde": { "title": "Onde Estamos" }
   },
   "site": {

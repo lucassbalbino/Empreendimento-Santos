@@ -169,7 +169,7 @@
         { "p": "How are the properties marketed and sold?", "r": "The sale of our properties is handled by SF Properties, the real estate agency that is part of our company's structure. With a specialised sales team, we provide close, personalised support from the first contact through to the completion of the purchase, giving our clients a simple, transparent and secure experience." }
       ]
     },
-    "contacto": { "title": "Shall we talk about your next project?", "texto": "Want to learn more about a development or discuss a partnership? Our team responds promptly." }
+    "contacto": { "title": "Interested in one of our projects?", "texto": "Would you like to learn more about one of our developments, schedule a visit or discuss an investment opportunity? Leave us your details and our team will get back to you as soon as possible." }
   },
   "sobre": {
     "hero": { "title": "About Us" },
@@ -187,18 +187,18 @@
         { "title": "Social responsibility", "texto": "More than building, we want to contribute. In every project, we look for ways to generate social impact, supporting initiatives that respond to the needs of the surrounding community and leave a positive mark on every place we work in." }
       ]
     },
-    "contacto": { "title": "Shall we talk about your project?", "texto": "Empreendimentos Santos's vision, centred on comfort, quality and sustainability, will guide our next projects. Get in touch." }
+    "contacto": { "title": "Interested in one of our projects?", "texto": "Comfort, quality and sustainability guide every project we develop. Tell us about the home you are looking for and our team will get back to you as soon as possible." }
   },
   "historico": {
     "hero": { "title": "Track Record" },
     "concluidos": { "title": "20 years building and delivering", "lead": "Developments sold, from 2006 to the present day — from those already delivered to those still under construction. Click on a project to see the details." },
-    "contacto": { "title": "Shall we talk about your next project?", "texto": "Want to learn more about our work or discuss a partnership? Our team responds promptly." }
+    "contacto": { "title": "Interested in one of our projects?", "texto": "For 20 years we have been building and delivering homes to the same high standard. If you are looking for yours, get in touch to discover our current developments and upcoming projects." }
   },
   "portfolio": {
     "hero": { "title": "Portfolio" },
     "emDesenvolvimento": { "title": "Projects under development", "lead": "Developments under construction, for sale, or intended for rent" },
     "futuros": { "title": "Future projects", "lead": "Several projects in the pipeline, at the forefront of architectural innovation" },
-    "contacto": { "title": "Interested in a development?", "texto": "Get in touch to schedule a visit or request information. Our team responds promptly." }
+    "contacto": { "title": "Interested in one of our projects?", "texto": "Get in touch to request more information and floor plans, or to schedule a visit to one of our developments. Our team will get back to you as soon as possible." }
   },
   "equipa": {
     "hero": { "title": "Team" },
@@ -247,11 +247,11 @@
         }
       ]
     },
-    "contacto": { "title": "Want to work with us?", "texto": "Send us your application or a message. We're always on the lookout for talented professionals." }
+    "contacto": { "title": "Interested in one of our projects?", "texto": "Behind every development is the team you have just met. Talk to us about the project you are looking for, or about anything else — we answer every request as soon as possible." }
   },
   "contactos": {
     "hero": { "title": "Contact" },
-    "contacto": { "title": "Shall we talk about your project?", "texto": "Fill in the form or contact us directly. We respond to every request as promptly as possible.", "intro": "Get in touch with us" },
+    "contacto": { "title": "Interested in one of our projects?", "texto": "Whether you want to learn about a development, schedule a visit or ask a question, fill in the form and our team will get back to you as soon as possible. If you prefer, call or email us directly using the contacts below.", "intro": "Get in touch with us" },
     "onde": { "title": "Where We Are" }
   },
   "site": {

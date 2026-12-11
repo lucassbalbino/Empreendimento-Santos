@@ -169,7 +169,7 @@
         { "p": "Comment se déroule la commercialisation des biens ?", "r": "La commercialisation de nos biens est assurée par SF Properties, l'agence immobilière qui fait partie de la structure de notre entreprise. Grâce à une équipe commerciale spécialisée, nous garantissons un accompagnement proche et personnalisé, du premier contact jusqu'à la conclusion de l'achat, offrant à nos clients une expérience simple, transparente et sécurisée." }
       ]
     },
-    "contacto": { "title": "Parlons de votre prochain projet ?", "texto": "Vous souhaitez découvrir un projet ou discuter d'un partenariat ? Notre équipe vous répondra rapidement." }
+    "contacto": { "title": "Intéressé par l'un de nos projets ?", "texto": "Vous souhaitez en savoir plus sur l'un de nos projets, organiser une visite ou parler d'une opportunité d'investissement ? Laissez-nous vos coordonnées et notre équipe vous recontactera dans les plus brefs délais." }
   },
   "sobre": {
     "hero": { "title": "À Propos" },
@@ -187,18 +187,18 @@
         { "title": "Responsabilité sociale", "texto": "Plus que construire, nous voulons contribuer. Dans chaque projet, nous cherchons à générer un impact social, en soutenant des initiatives qui répondent aux besoins de la communauté environnante et laissent une marque positive dans chaque lieu où nous sommes présents." }
       ]
     },
-    "contacto": { "title": "Parlons de votre projet ?", "texto": "La vision d'Empreendimentos Santos, centrée sur le confort, la qualité et la durabilité, guidera les prochains projets. Parlez-nous." }
+    "contacto": { "title": "Intéressé par l'un de nos projets ?", "texto": "Le confort, la qualité et la durabilité guident chacun de nos projets. Parlez-nous du logement que vous recherchez et notre équipe vous répondra dans les plus brefs délais." }
   },
   "historico": {
     "hero": { "title": "Historique" },
     "concluidos": { "title": "20 ans à construire et à livrer", "lead": "Projets vendus, de 2006 à aujourd'hui — de ceux déjà livrés à ceux encore en construction. Cliquez sur un projet pour en voir les détails." },
-    "contacto": { "title": "Parlons de votre prochain projet ?", "texto": "Vous souhaitez mieux connaître notre travail ou discuter d'un partenariat ? Notre équipe vous répondra rapidement." }
+    "contacto": { "title": "Intéressé par l'un de nos projets ?", "texto": "Depuis 20 ans, nous construisons et livrons des logements avec la même exigence. Si vous cherchez le vôtre, contactez-nous pour découvrir nos projets en cours et à venir." }
   },
   "portfolio": {
     "hero": { "title": "Portfolio" },
     "emDesenvolvimento": { "title": "Projets en développement", "lead": "Projets en construction, en commercialisation ou destinés à la location" },
     "futuros": { "title": "Projets futurs", "lead": "Plusieurs projets en portefeuille, à l'avant-garde de l'innovation architecturale" },
-    "contacto": { "title": "Intéressé par un projet ?", "texto": "Contactez-nous pour organiser une visite ou demander des informations. Notre équipe vous répondra rapidement." }
+    "contacto": { "title": "Intéressé par l'un de nos projets ?", "texto": "Contactez-nous pour demander plus d'informations et les plans, ou pour organiser la visite de l'un de nos projets. Notre équipe vous répondra dans les plus brefs délais." }
   },
   "equipa": {
     "hero": { "title": "Équipe" },
@@ -247,11 +247,11 @@
         }
       ]
     },
-    "contacto": { "title": "Vous voulez travailler avec nous ?", "texto": "Envoyez-nous votre candidature ou un message. Nous sommes toujours à l'écoute de bons professionnels." }
+    "contacto": { "title": "Intéressé par l'un de nos projets ?", "texto": "Derrière chaque projet, il y a l'équipe que vous venez de découvrir. Parlez-nous du projet que vous recherchez ou de toute autre question — nous répondons à chaque demande dans les plus brefs délais." }
   },
   "contactos": {
     "hero": { "title": "Contact" },
-    "contacto": { "title": "Parlons de votre projet ?", "texto": "Remplissez le formulaire ou contactez-nous directement. Nous répondons à toutes les demandes dans les plus brefs délais.", "intro": "Entrez en contact avec nous" },
+    "contacto": { "title": "Intéressé par l'un de nos projets ?", "texto": "Pour découvrir un projet, organiser une visite ou poser une question, remplissez le formulaire et notre équipe vous répondra dans les plus brefs délais. Vous pouvez aussi nous appeler ou nous écrire directement aux coordonnées ci-dessous.", "intro": "Entrez en contact avec nous" },
     "onde": { "title": "Où Nous Trouver" }
   },
   "site": {
