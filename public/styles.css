@@ -1803,33 +1803,31 @@ body.is-historico .epanel .btn:hover{ color:var(--accent-dk); }
 body.is-sobre :is(.split__body > p, .service p, .contact p),
 body.is-equipa .contact p{ font-size:18px; }
 
-/* Encaixe ao rolar+gesto: a imagem entra a ocupar a largura da linha
-   inteira e encolhe para a coluna enquanto o corpo (título+texto) desliza
-   de bem mais longe até ao lugar — ver moverServicos/aplicarEncaixe em
-   Base.astro (o pin prende o scroll a meio do percurso e passa a avançar
-   com o wheel/touch). Sem transição CSS: o valor é escrito a cada frame do
-   gesto, tal como o parallax da hero e do "Quem Somos".
-   `width` real (não `transform:scale`) com `height` fixo em px: escalar as
-   duas dimensões fazia a imagem crescer também em altura e sangrar por cima
-   do bloco .service seguinte enquanto ficava grande à espera da vez. Só a
-   largura cresce; a altura fica presa ao valor natural (--media-h,
-   calculado a par do --fit-scale) e o object-fit:cover trata do resto — a
-   moldura alarga, não engorda. O `translateY(--fit-ty)` é só pintura (não
-   mexe na largura real nem na altura fixa) e dá o encurtamento a sua
-   verticalidade: sobe/desce ao mesmo tempo que a largura encolhe, para o
-   percurso ler-se quase diagonal em vez de um achatamento reto. */
+/* Abertura ao rolar: a imagem nasce ampliada (--fit-scale) a partir da sua
+   aresta de fora e assenta na coluna, enquanto o corpo (título+texto)
+   desliza do lado oposto e se esbate — ver moverServicos em Base.astro. O
+   valor segue o scroll (já suavizado pelo Lenis), sem transição CSS e sem
+   prender a página. Só `transform` e `opacity`: a GPU resolve-os sem
+   recalcular o layout. (Antes animava-se a `width` real da imagem, o que
+   recalculava a grelha a cada frame, e o scroll ficava preso a meio do
+   percurso — era isso que se lia como a animação travada.)
+   Ampliação de partida 1.4, com a origem no canto de CIMA do lado de fora:
+   a imagem só cresce para baixo e para o lado do texto. Com a origem a meia
+   altura crescia também para cima e tapava o título da secção. Para baixo
+   não colide: enquanto a imagem está grande, o bloco seguinte ainda está
+   bem abaixo do ecrã. */
 .service__media{
   position:relative; z-index:2;
-  width:calc(100% * var(--fit-scale,1));
-  height:var(--media-h, auto);
-  transform:translateY(var(--fit-ty,0px));
+  transform:scale(var(--fit-scale,1));
+  transform-origin:left top;
+  will-change:transform;
 }
-.service:nth-child(odd) .service__media{ justify-self:end; }
-/* O corpo entra do canto oposto ao lado da imagem (--fit-tx/--fit-opacity,
-   calculados a par de --fit-scale em Base.astro), a deslizar e a esbater ao
-   mesmo tempo, até chegar à posição final (lado a lado) no mesmo instante
-   em que a imagem encolhe para a sua coluna. */
-.service__body{ opacity:var(--fit-opacity,1); transform:translateX(var(--fit-tx,0px)); }
+.service:nth-child(odd) .service__media{ transform-origin:right top; }
+.service__body{
+  opacity:var(--fit-opacity,1);
+  transform:translateX(var(--fit-tx,0px));
+  will-change:transform, opacity;
+}
 
 /* =====================================================================
    EQUIPA — índice em filetes, agrupado por departamento
@@ -2940,6 +2938,9 @@ a.card, a.panel{ text-decoration:none; color:inherit; }
 @media (max-width: 760px){
   .service, .contact{ grid-template-columns:1fr; }
   .service:nth-child(odd) .service__media{ order:0; }
+  /* Numa coluna não há abertura (o JS não corre ≤760px); anula valores
+     que tenham ficado escritos de uma janela mais larga. */
+  .service__media, .service__body{ transform:none; opacity:1; will-change:auto; }
   .stats{ grid-template-columns:1fr; }
   .grid-projects{ grid-template-columns:1fr; }
   /* Numa só coluna a moldura fica com ~354px: a 19/10 a imagem cairia para
