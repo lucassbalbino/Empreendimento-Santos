@@ -1,14 +1,12 @@
 {
-  "nome": "Collection Hotel",
+  "nome": "Collection Hotel - Teste",
   "grupo": "futuro",
   "ano": 2030,
-  "ordem": 2,
   "localizacao": "Loures",
   "concelho": "Loures",
   "tipologia": "Hotel · 105 quartos",
   "unidades": "105 quartos",
   "arquitecto": "Logo Existo",
-  "comercial": "Hotelaria",
   "resumo": "Hotel de arquitetura moderna, com 105 quartos, restaurante temático, salas de conferências, restaurante rooftop e piscina, concebido para proporcionar uma experiência diferenciadora de conforto e sofisticação.",
   "paragrafo": "O Collection Hotel destaca-se pela combinação entre inovação, qualidade e sustentabilidade, oferecendo espaços e serviços pensados para elevar a experiência de cada hóspede.",
   "imagem": "/images/empreendimentos/empreendimento-loures-hotel-1.webp",
@@ -16,8 +14,6 @@
   "galeria": [
     "/images/empreendimentos/empreendimento-loures-hotel-2.webp"
   ],
-  "mapa": "/images/empreendimentos/loures-mapa-localizacao.webp",
-  "mapaProximidades": "/images/empreendimentos/loures-mapa-proximidades.webp",
   "proximidades": [
     {
       "local": "LIDL",
@@ -51,5 +47,13 @@
       "local": "Estádio Municipal de Loures",
       "minutos": 5
     }
-  ]
+  ],
+  "mapaProximidades": "/images/empreendimentos/loures-mapa-proximidades.webp",
+  "mapa": "/images/empreendimentos/loures-mapa-localizacao.webp",
+  "destaque": false,
+  "ordem": 2,
+  "apartamentos": [],
+  "estado": "",
+  "comercial": "Hotelaria",
+  "entrega": ""
 }
