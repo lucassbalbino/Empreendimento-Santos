@@ -147,7 +147,7 @@
   --fk: var(--sans-scale);
 
   --maxw: 1480px;
-  --gutter: clamp(18px, 3.4vw, 52px);
+  --gutter: clamp(22px, 6vw, 120px);
   /* Não há --card-radius: o cartão de empreendimento é de canto RETO. O que o
      faz ler-se como moldura antiga são os dois traços concêntricos (ver
      --card-rule), não o arredondamento — e o canto reto é a linguagem do resto
@@ -1651,7 +1651,7 @@ body.is-historico .epanel .btn:hover{ color:var(--accent-dk); }
   font-size:calc(.95rem * var(--type-scale) * var(--fk));                        /* base .74rem */
 }
 .panels-cta .btn::after{ font-size:calc(1.25rem * var(--type-scale) * var(--fk)); }  /* seta a condizer */
-.section--panels-cut .panels{ height:clamp(460px,72vh,760px); }
+.section--panels-cut .panels{ height:clamp(360px,54vh,560px); }
 
 /* Responsivo: vira pilha vertical de cards, sem efeito de expansão */
 @media (max-width:720px){
