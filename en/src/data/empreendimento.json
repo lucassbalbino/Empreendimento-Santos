@@ -1,0 +1,32 @@
+{
+  "paragrafo": {
+    "concluido": "Delivered by Empreendimentos Santos, {nome} reflects the excellence we pursue in every project we complete: modern, functional architecture with an unwavering focus on wellbeing and quality.",
+    "outro": "As with all our developments, {nome} is born from a vision centred on comfort, quality and sustainability — with energy efficiency guiding every design decision."
+  },
+  "botao": {
+    "emProjeto": "Learn more",
+    "emConstrucao": "Schedule a visit",
+    "concluido": "Talk to us"
+  },
+  "fichaTitulo": "Development fact sheet",
+  "apartamentosTitulo": "Available units",
+  "apartamentos": {
+    "referencia": "Reference",
+    "piso": "Floor",
+    "tipologia": "Layout",
+    "areaBruta": "Gross private area",
+    "areaConstrucao": "Gross construction area",
+    "estacionamento": "Parking",
+    "arrecadacao": "Storage",
+    "preco": "Price",
+    "verMais": "Show more",
+    "verPlanta": "View floor plan (PDF)"
+  },
+  "imagensTitulo": "Development images",
+  "mapaLegenda": "Map",
+  "continuarTitulo": "Keep exploring",
+  "contacto": {
+    "title": "Interested in {nome}?",
+    "texto": "Get in touch to schedule a visit or request more information about this development. Our team responds promptly."
+  }
+}

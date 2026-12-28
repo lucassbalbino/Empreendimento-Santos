@@ -10,7 +10,6 @@ import TitleSplit from '../components/TitleSplit.astro';
 import Seam from '../components/Seam.astro';
 import Stats from '../components/Stats.astro';
 import home from '../data/home.json';
-import sobre from '../data/sobre.json';
 import { porGrupo } from '../utils/projetos.js';
 
 // O título "O Que Fazemos" ("Qualidade — Conforto — Sustentabilidade") vira
@@ -63,34 +62,34 @@ const concluidos = porGrupo('concluido').slice(0, 5);
     </div>
     <div class="quemsomos__media reveal-rise-slow">
       {home.quemSomos.imagem
-        ? <img class="quemsomos__img" src={home.quemSomos.imagem} alt="Cozinha de um apartamento da Empreendimentos Santos" loading="lazy" />
+        ? <img class="quemsomos__img" src={home.quemSomos.imagem} alt={home.quemSomos.imagemAlt ?? ''} data-i18n="home.quemSomos.imagemAlt" data-i18n-attr="alt" loading="lazy" />
         : <div class="ph" data-label="Imagem 16:9"></div>}
     </div>
   </section>
 
-  <!-- EM NÚMEROS — cópia idêntica da secção da Sobre Nós (src/pages/sobre-nos.astro):
-       fundo castanho (.section--dark) com marca de água, carrossel de imagens em
-       duas colunas à esquerda e os contadores à direita. Lê os mesmos dados
-       (sobre.oQueFazemos + home.oQueFazemos.stats) e as mesmas chaves de
-       tradução, para as duas páginas nunca divergirem. -->
+  <!-- EM NÚMEROS — fundo castanho (.section--dark) com marca de água,
+       carrossel de imagens em duas colunas à esquerda e os contadores à
+       direita. Veio da Sobre Nós (pedido de 17/11/2026) e hoje só existe aqui,
+       por isso o título e as imagens vivem em home.emNumeros. A chave de
+       tradução do título continua a ser sobre.oQueFazemos.title. -->
   <section class="section section--dark has-blob">
     <Blob />
     <div class="container">
       <div class="split comotrabalhamos">
         <div class="comotrabalhamos__grid">
           <div class="comotrabalhamos__col comotrabalhamos__col--a">
-            {[...sobre.oQueFazemos.imagens.colunaA, ...sobre.oQueFazemos.imagens.colunaA].map((src) => (
+            {[...home.emNumeros.imagens.colunaA, ...home.emNumeros.imagens.colunaA].map((src) => (
               <img src={src} alt="" loading="lazy" />
             ))}
           </div>
           <div class="comotrabalhamos__col comotrabalhamos__col--b">
-            {[...sobre.oQueFazemos.imagens.colunaB, ...sobre.oQueFazemos.imagens.colunaB].map((src) => (
+            {[...home.emNumeros.imagens.colunaB, ...home.emNumeros.imagens.colunaB].map((src) => (
               <img src={src} alt="" loading="lazy" />
             ))}
           </div>
         </div>
         <div class="split__body">
-          <TitleSplit text={sobre.oQueFazemos.title} data-i18n="sobre.oQueFazemos.title" data-i18n-split="1" />
+          <TitleSplit text={home.emNumeros.title} data-i18n="sobre.oQueFazemos.title" data-i18n-split="1" />
           <Stats items={home.oQueFazemos.stats} class="stats--compact" i18nBase="home.oQueFazemos.stats" />
         </div>
       </div>
@@ -102,7 +101,7 @@ const concluidos = porGrupo('concluido').slice(0, 5);
        secção (fronteira reta, sem cunha) e já dá o respiro do topo (ver
        section--seam-top). -->
   <section class="section section--fazemos section--seam-top section--tight-bottom">
-    <Seam label="O Que Fazemos" variant="light" loose i18n="common.seam.oQueFazemos" />
+    <Seam label={home.rotulos.oQueFazemos} variant="light" loose i18n="common.seam.oQueFazemos" />
     <div class="container dofazemos">
       <div class="dofazemos__head">
         <h2 class="dofazemos__words">
@@ -147,7 +146,7 @@ const concluidos = porGrupo('concluido').slice(0, 5);
          com o bloco claro atrás) na variante escura — já dentro do preto,
          é ela que dá o respiro do topo (ver .section--panels-cut.section--seam-top). -->
     <section class="section section--dark section--panels-cut section--seam-top">
-      <Seam label="O Nosso Histórico" variant="dark" i18n="common.seam.oNossoHistorico" />
+      <Seam label={home.rotulos.historico} variant="dark" i18n="common.seam.oNossoHistorico" />
       <div class="container">
         <BlockHead title={home.trackRecord.title} lead={home.trackRecord.lead} titleClass="title-split--center" titleI18n="home.trackRecord.title" leadI18n="home.trackRecord.lead" />
       </div>
@@ -171,7 +170,7 @@ const concluidos = porGrupo('concluido').slice(0, 5);
          que faz uma empresa de empreendimentos e o que distingue a AM
          Santos de outra qualquer. -->
     <section class="section section--dark section--seam-top">
-      <Seam label="Perguntas Frequentes" variant="dark" i18n="common.seam.perguntasFrequentes" />
+      <Seam label={home.rotulos.perguntas} variant="dark" i18n="common.seam.perguntasFrequentes" />
       <div class="container">
         <TitleSplit text={home.faq.title} class="title-split--fit" data-i18n="home.faq.title" data-i18n-split="1" />
         <p class="lead" style="margin:1rem 0 0" data-i18n="home.faq.lead">{home.faq.lead}</p>
@@ -184,7 +183,7 @@ const concluidos = porGrupo('concluido').slice(0, 5);
   <!-- CONTACTO — a .seam abre a secção: sem mudança de cor no próprio
        bloco (esta vive já sobre o branco do .home-reveal), fecha a home. -->
   <section class="section section--seam-top" id="contacto">
-    <Seam label="Fala Connosco" variant="light" loose i18n="common.seam.falaConnosco" />
+    <Seam label={home.rotulos.contacto} variant="light" loose i18n="common.seam.falaConnosco" />
     <div class="container">
       <ContactForm title={home.contacto.title} texto={home.contacto.texto} titleI18n="home.contacto.title" textoI18n="home.contacto.texto" />
     </div>

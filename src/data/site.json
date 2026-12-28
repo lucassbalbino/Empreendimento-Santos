@@ -1,4 +1,30 @@
 {
+  "menu": {
+    "sobreNos": "Sobre Nós",
+    "portfolio": "Portfólio",
+    "historico": "Histórico",
+    "sfProperties": "SF Properties",
+    "sfPropertiesUrl": "https://www.sfproperties.pt/",
+    "equipa": "Equipa",
+    "contactos": "Contactos"
+  },
+  "formulario": {
+    "nome": "Nome",
+    "nomePlaceholder": "O seu nome",
+    "email": "Email",
+    "emailPlaceholder": "o.seu.email@exemplo.pt",
+    "telefone": "Telefone",
+    "telefonePlaceholder": "+351 912 345 678",
+    "assunto": "Assunto",
+    "assuntoPlaceholder": "Selecione — Assunto",
+    "assuntoEmpreendimentos": "Empreendimentos",
+    "assuntoInvestimento": "Investimento",
+    "assuntoOutro": "Outro assunto",
+    "mensagem": "Mensagem",
+    "mensagemPlaceholder": "Escreva aqui a sua mensagem…",
+    "consent": "Autorizo o tratamento dos meus dados para efeitos de contacto, nos termos da",
+    "submit": "Enviar mensagem"
+  },
   "footer": {
     "blurb": "Construir não é só erguer paredes, é elevar confiança.",
     "morada": "Rua do Centro Empresarial, Escritório 7, Esc 1.1\n2710-692 Sintra\nPortugal",
@@ -8,7 +34,14 @@
       { "label": "Departamento Comercial", "numero": "963 758 978" }
     ],
     "copyright": "© 2026 Empreendimentos Santos — Todos os direitos reservados",
-    "assinatura": "Qualidade · Conforto · Sustentabilidade"
+    "assinatura": "Qualidade · Conforto · Sustentabilidade",
+    "links": {
+      "blog": "Blog",
+      "empreendimentos": "Empreendimentos",
+      "obrasConcluidas": "Obras concluídas",
+      "equipa": "Equipa",
+      "contactos": "Contactos"
+    }
   },
   "redes": {
     "instagram": "",

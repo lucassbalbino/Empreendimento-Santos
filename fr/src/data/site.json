@@ -1,0 +1,45 @@
+{
+  "menu": {
+    "sobreNos": "À Propos",
+    "portfolio": "Portfolio",
+    "historico": "Historique",
+    "equipa": "Équipe",
+    "contactos": "Contact"
+  },
+  "formulario": {
+    "nome": "Nom",
+    "nomePlaceholder": "Votre nom",
+    "email": "E-mail",
+    "emailPlaceholder": "votre.email@exemple.pt",
+    "telefone": "Téléphone",
+    "assunto": "Objet",
+    "assuntoPlaceholder": "Sélectionnez — Objet",
+    "assuntoEmpreendimentos": "Projets",
+    "assuntoInvestimento": "Investissement",
+    "assuntoOutro": "Autre sujet",
+    "mensagem": "Message",
+    "mensagemPlaceholder": "Écrivez votre message ici…",
+    "consent": "J'autorise le traitement de mes données à des fins de contact, conformément à la",
+    "submit": "Envoyer le message"
+  },
+  "footer": {
+    "blurb": "Construire, ce n'est pas seulement élever des murs, c'est élever la confiance.",
+    "telefones": [
+      {
+        "label": "Contact général"
+      },
+      {
+        "label": "Service commercial"
+      }
+    ],
+    "copyright": "© 2026 Empreendimentos Santos — Tous droits réservés",
+    "assinatura": "Qualité · Confort · Durabilité",
+    "links": {
+      "empreendimentos": "Projets",
+      "obrasConcluidas": "Réalisations",
+      "equipa": "Équipe",
+      "contactos": "Contact",
+      "blog": "Blog"
+    }
+  }
+}

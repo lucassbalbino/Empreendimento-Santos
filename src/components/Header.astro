@@ -1,13 +1,16 @@
 ---
 import site from '../data/site.json';
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+// Os rótulos vêm de site.json > menu (editável no CMS, em Geral); os
+// endereços são fixos — são as páginas que existem.
+const { menu } = site;
 const links = [
-  { href: '/sobre-nos', label: 'Sobre Nós', i18n: 'common.nav.sobreNos' },
-  { href: '/portfolio', label: 'Portfólio', i18n: 'common.nav.portfolio' },
-  { href: '/historico', label: 'Histórico', i18n: 'common.nav.historico' },
-  { href: 'https://www.sfproperties.pt/', label: 'SF Properties', external: true },
-  { href: '/equipa', label: 'Equipa', i18n: 'common.nav.equipa' },
-  { href: '/contactos', label: 'Contactos', i18n: 'common.nav.contactos' },
+  { href: '/sobre-nos', label: menu.sobreNos, i18n: 'common.nav.sobreNos' },
+  { href: '/portfolio', label: menu.portfolio, i18n: 'common.nav.portfolio' },
+  { href: '/historico', label: menu.historico, i18n: 'common.nav.historico' },
+  { href: menu.sfPropertiesUrl, label: menu.sfProperties, external: true },
+  { href: '/equipa', label: menu.equipa, i18n: 'common.nav.equipa' },
+  { href: '/contactos', label: menu.contactos, i18n: 'common.nav.contactos' },
 ];
 const languages = [
   { code: 'pt', i18n: 'common.langNames.pt', label: 'Português' },
@@ -49,7 +52,7 @@ const languages = [
         <li class="nav__item nav__lang-item">
           <div class="lang-switch" data-lang-switch>
             <button type="button" class="lang-switch__btn" data-lang-toggle aria-haspopup="listbox" aria-expanded="false">PT</button>
-            <ul class="lang-switch__menu" role="listbox" aria-label="Idioma">
+            <ul class="lang-switch__menu" role="listbox" aria-label="Idioma" data-i18n="common.a11y.idioma" data-i18n-attr="aria-label">
               {languages.map((lang) => (
                 <li role="presentation">
                   <button
@@ -67,6 +70,6 @@ const languages = [
         </li>
       </ul>
     </nav>
-    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <button class="nav-toggle" aria-label="Menu" data-i18n="common.a11y.menu" data-i18n-attr="aria-label" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
   </div>
 </header>

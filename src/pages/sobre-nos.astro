@@ -37,6 +37,9 @@ import sobre from '../data/sobre.json';
         <div class="split__body">
           <TitleSplit text={sobre.quemSomos.title} class="title-split--fit" data-i18n="sobre.quemSomos.title" data-i18n-split="1" />
           <p class="lead" style="margin:1rem 0 1.4rem" data-i18n="sobre.quemSomos.lead">{sobre.quemSomos.lead}</p>
+          {/* Opcional: hoje vazio (o bloco diz uma coisa só, ver commit caa1ecc).
+              Preenchido no CMS, aparece por baixo do destaque. */}
+          {sobre.quemSomos.paragrafo && <p style="margin:0 0 1.4rem" data-i18n="sobre.quemSomos.paragrafo">{sobre.quemSomos.paragrafo}</p>}
           <Divider />
         </div>
       </div>

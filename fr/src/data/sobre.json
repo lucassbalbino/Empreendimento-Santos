@@ -1,0 +1,32 @@
+{
+  "hero": {
+    "title": "À Propos"
+  },
+  "quemSomos": {
+    "lead": "Construire, ce n'est pas seulement élever des murs, c'est élever la confiance.",
+    "paragrafo": "Avec 20 ans d'expérience sur le marché immobilier, Empreendimentos Santos se distingue par l'excellence de chacun de ses projets réalisés."
+  },
+  "servicos": {
+    "title": "Ce qui nous anime",
+    "items": [
+      {
+        "title": "À l'avant-garde de l'innovation architecturale",
+        "texto": "Avec plusieurs projets en portefeuille, nous restons à l'avant-garde de l'innovation architecturale, en donnant la priorité à la qualité, au confort et à l'efficacité énergétique pour garantir la satisfaction de nos clients.",
+        "botao": "Voir les projets"
+      },
+      {
+        "title": "Une approche éco-responsable",
+        "texto": "Notre projet le plus récent a été conçu avec des matériaux durables, pour allier confort, bien-être et architecture moderne — réduisant les coûts d'entretien et garantissant un confort climatique optimal.",
+        "botao": "Parlez-nous"
+      },
+      {
+        "title": "Responsabilité sociale",
+        "texto": "Plus que construire, nous voulons contribuer. Dans chaque projet, nous cherchons à générer un impact social, en soutenant des initiatives qui répondent aux besoins de la communauté environnante et laissent une marque positive dans chaque lieu où nous sommes présents."
+      }
+    ]
+  },
+  "contacto": {
+    "title": "Intéressé par l'un de nos projets ?",
+    "texto": "Le confort, la qualité et la durabilité guident chacun de nos projets. Parlez-nous du logement que vous recherchez et notre équipe vous répondra dans les plus brefs délais."
+  }
+}

@@ -17,7 +17,7 @@ partir a conformidade, e o que continua a exigir decisão humana.
 | `public/consent.js` | O núcleo: lê/grava o registo, decide quando mostrar o aviso, prende o foco, ativa os scripts inertes. |
 | `src/components/CookieBanner.astro` | Só markup. Sem `<script>` — os eventos são ligados por delegação. |
 | `public/styles.css` (fim) | Desenho das duas camadas. |
-| `public/i18n/{pt,en,fr}.json` → `common.cookies` | Textos do aviso nas três línguas. |
+| `src/i18n/{pt,en,fr}.json` → `common.cookies` | Textos do aviso nas três línguas. |
 | `src/pages/politica-de-cookies.astro` | Política; a tabela é **gerada** a partir do `cookies.json`. |
 | `src/pages/politica-de-privacidade.astro` | Tratamento de dados pessoais em geral. |
 | `scripts/cookies-check.mjs` | Auditoria do HTML construído. Falha o build se a conformidade regredir. |

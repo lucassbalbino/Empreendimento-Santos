@@ -263,7 +263,7 @@ ul{ list-style:none; }
 /* Secção que abre com uma .seam (nested como primeiro filho): a .seam já dá
    o respiro do topo, por isso a secção não duplica o próprio padding-top. */
 .section--seam-top{ padding-top:0; }
-/* Localização: a lista de proximidades e o mapa ao lado são a mesma leitura
+/* Localização: o nome do sítio e o mapa ao lado são a mesma leitura
    que a secção anterior (as imagens do empreendimento) já começou — não é uma
    mudança de assunto que peça o respiro inteiro de --section-y. Aperta os dois
    lados abaixo do próprio --section-y-tight, mas derivado dele para continuar
@@ -640,7 +640,7 @@ body.is-home .site-footer{ position:relative; z-index:1; }
 .split--text-wide{ grid-template-columns:3fr 2fr; }
 /* O inverso, para a secção de Localização: aqui quem tem de ser lido é o mapa
    (ruas, referências, distâncias), e o corpo ao lado é só um título curto —
-   o nome da localidade — mais a lista de proximidades. Daí 40/60 a favor da
+   o nome da localidade. Daí 40/60 a favor da
    imagem. Abaixo de 840px o @media geral do .split empilha isto na mesma
    (mesma especificidade, regra mais abaixo no ficheiro). */
 .split--media-wide{ grid-template-columns:2fr 3fr; }

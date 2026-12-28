@@ -1,0 +1,75 @@
+{
+  "_textos": { "Em projeto": "En projet", "Em construção": "En construction", "Concluído": "Achevé", "Vendido": "Vendu" },
+  "_entrega": {
+    "Em projeto": "Livraison prévue en {ano}",
+    "Em construção": "En construction · {ano}",
+    "Concluído": "Achevé en {ano}"
+  },
+  "common": {
+    "a11y": {
+      "inicio": "Accueil",
+      "ondeEsta": "Vous êtes ici",
+      "ligacoesSecundarias": "Liens secondaires",
+      "idioma": "Langue",
+      "menu": "Menu",
+      "newsletterEmail": "E-mail pour la newsletter",
+      "subscrever": "S'abonner"
+    },
+    "footerLinks": { "blog": "Blog" },
+    "nav": { "sfProperties": "SF Properties" },
+    "langNames": { "pt": "Português", "en": "English", "fr": "Français" },
+    "langCodes": { "pt": "PT", "en": "EN", "fr": "FR" },
+    "hero": { "scroll": "Défiler" },
+    "footer": {
+      "moradaLabel": "Adresse",
+      "newsletterLabel": "Newsletter",
+      "newsletterTelefone": "+351 912 345 678",
+      "newsletterConsent": "J'accepte de recevoir des actualités et communications d'Empreendimentos Santos.",
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "linkedin": "LinkedIn",
+      "sfProperties": "SF Properties",
+      "comercializacao": "Commercialisation"
+    },
+    "contactForm": { "telefonePlaceholder": "+351 912 345 678" },
+    "seam": { "emNumeros": "En Chiffres" },
+    "slider": { "prev": "Projet précédent", "next": "Projet suivant" },
+    "plans": { "prev": "Image précédente", "next": "Image suivante", "item": "Image" },
+    "testimonials": { "prev": "Témoignage précédent", "next": "Témoignage suivant" },
+    "emodal": {
+      "close": "Fermer",
+      "provisoria": "Image provisoire",
+      "sobre": "À propos du projet",
+      "empreendimentoFallback": "Projet"
+    },
+    "projectDetail": { "apartamentos": { "verPlanta": "Voir le plan (PDF)" }, "provisoria": "Image provisoire" },
+    "factLabels": {
+      "Localização": "Emplacement",
+      "Unidades": "Unités",
+      "Tipologia": "Typologie",
+      "Estado": "État",
+      "Arquiteto": "Architecte",
+      "Comercialização": "Commercialisation",
+      "Disponível": "Disponible",
+      "Reservado": "Réservé",
+      "Vendido": "Vendu"
+    },
+    "cookies": {
+      "titulo": "Cookies sur ce site",
+      "texto": "Nous enregistrons sur votre appareil ce qui est nécessaire au fonctionnement du site et à la mémorisation de ce choix. Les cookies de statistiques et de marketing ne sont utilisés qu'avec votre consentement.",
+      "aceitar": "Tout accepter",
+      "rejeitar": "Tout refuser",
+      "personalizar": "Personnaliser",
+      "painelTitulo": "Paramètres des cookies",
+      "painelTexto": "Choisissez, catégorie par catégorie, ce que vous autorisez. Vous pouvez revenir ici à tout moment depuis le pied de page du site.",
+      "guardar": "Enregistrer les choix",
+      "fechar": "Fermer sans enregistrer",
+      "sempreAtivo": "Toujours actif",
+      "verPolitica": "Politique de Cookies",
+      "verPrivacidade": "Politique de Confidentialité",
+      "definicoes": "Paramètres des cookies",
+      "categorias": { "marketing": { "nome": "Marketing" } }
+    }
+  },
+  "home": { "hero": { "title": "Résidence Santos" } }
+}

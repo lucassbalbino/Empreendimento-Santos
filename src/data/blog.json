@@ -1,6 +1,7 @@
 {
   "_nota": "Textos fixos do blog. Os artigos em si vivem em src/content/blog/.",
   "listagem": {
+    "rotulo": "Blog",
     "title": "Notas sobre construir e comprar casa",
     "lead": "Guias práticos, critérios de decisão e o que a experiência de 20 anos de obra ensina sobre escolher — e sobre construir — um empreendimento.",
     "botao": "Ler o artigo"

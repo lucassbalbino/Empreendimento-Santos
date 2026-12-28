@@ -1,0 +1,22 @@
+{
+  "title": "Cette page n'existe pas",
+  "lead": "L'adresse que vous avez suivie a peut-être changé ou n'a jamais existé. Voici les pages qui comptent.",
+  "destinos": [
+    {
+      "titulo": "Projets en cours",
+      "texto": "Ce qui est en développement et en projet."
+    },
+    {
+      "titulo": "Réalisations",
+      "texto": "20 ans de projets livrés."
+    },
+    {
+      "titulo": "À propos d'Empreendimentos Santos",
+      "texto": "Qui nous sommes et comment nous travaillons."
+    },
+    {
+      "titulo": "Contact",
+      "texto": "Parlez-nous de votre projet."
+    }
+  ]
+}

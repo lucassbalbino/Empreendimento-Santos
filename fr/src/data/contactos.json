@@ -1,0 +1,13 @@
+{
+  "hero": {
+    "title": "Contact"
+  },
+  "contacto": {
+    "title": "Intéressé par l'un de nos projets ?",
+    "texto": "Pour découvrir un projet, organiser une visite ou poser une question, remplissez le formulaire et notre équipe vous répondra dans les plus brefs délais. Vous pouvez aussi nous appeler ou nous écrire directement aux coordonnées ci-dessous."
+  },
+  "onde": {
+    "title": "Où Nous Trouver",
+    "mapaLabel": "Carte — Rua do Centro Empresarial, Sintra"
+  }
+}

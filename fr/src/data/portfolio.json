@@ -1,0 +1,17 @@
+{
+  "hero": {
+    "title": "Portfolio"
+  },
+  "emDesenvolvimento": {
+    "title": "Projets en développement",
+    "lead": "Projets en construction, en commercialisation ou destinés à la location"
+  },
+  "futuros": {
+    "title": "Projets futurs",
+    "lead": "Plusieurs projets en portefeuille, à l'avant-garde de l'innovation architecturale"
+  },
+  "contacto": {
+    "title": "Intéressé par l'un de nos projets ?",
+    "texto": "Contactez-nous pour demander plus d'informations et les plans, ou pour organiser la visite de l'un de nos projets. Notre équipe vous répondra dans les plus brefs délais."
+  }
+}

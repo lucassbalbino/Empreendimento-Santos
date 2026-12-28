@@ -1,0 +1,10 @@
+{
+  "title": "Esta página não existe",
+  "lead": "O endereço que seguiu pode ter mudado ou nunca ter existido. Aqui ficam os caminhos que interessam.",
+  "destinos": [
+    { "titulo": "Empreendimentos em curso", "texto": "O que está em desenvolvimento e em projeto.", "link": "/portfolio/" },
+    { "titulo": "Obras concluídas", "texto": "20 anos de empreendimentos entregues.", "link": "/historico/" },
+    { "titulo": "Sobre a Empreendimentos Santos", "texto": "Quem somos e como trabalhamos.", "link": "/sobre-nos/" },
+    { "titulo": "Contactos", "texto": "Fale connosco sobre o seu projeto.", "link": "/contactos/" }
+  ]
+}

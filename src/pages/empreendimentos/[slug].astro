@@ -27,13 +27,14 @@ const comNome = (texto) => texto.split('{nome}').join(proj.nome);
 // Botão e parágrafo seguem o estado da obra (não a fase): um projeto vendido
 // ainda em construção continua a convidar para uma visita.
 const concluido = proj.estado === 'Concluído';
-const brandParagraph = comNome(concluido ? textos.paragrafo.concluido : textos.paragrafo.outro);
+const brandModelo = concluido ? textos.paragrafo.concluido : textos.paragrafo.outro;
+const brandParagraph = comNome(brandModelo);
 const brandParagraphI18n = concluido ? 'common.projectDetail.brandConcluido' : 'common.projectDetail.brandOutro';
 const i18nBase = `empreendimentos.${proj.slug}`;
 // Um projeto com segundo parágrafo próprio dispensa o texto-modelo.
 const tail = proj.paragrafo
   ? { texto: proj.paragrafo, attrs: { 'data-i18n': `${i18nBase}.paragrafo` } }
-  : { texto: brandParagraph, attrs: { 'data-i18n-tpl': brandParagraphI18n } };
+  : { texto: brandParagraph, attrs: { 'data-i18n-tpl': brandParagraphI18n, 'data-i18n-tpl-pt': brandModelo } };
 const botao = {
   'Em projeto': { texto: textos.botao.emProjeto, i18n: 'ctaSaber' },
   'Em construção': { texto: textos.botao.emConstrucao, i18n: 'ctaVisita' },
@@ -126,9 +127,9 @@ const seoDescricao = descricaoEmpreendimento(proj);
     <div class="container">
       <TitleSplit text={textos.fichaTitulo} data-i18n="common.projectDetail.ficha" data-i18n-split="1" />
       <div class="facts">
-        {proj.factos.map((f, i) => (
+        {proj.factos.map((f) => (
           <div class="fact">
-            <span class="fact__v" data-i18n={`${i18nBase}.factos.${i}`}>{f.valor}</span>
+            <span class="fact__v" data-i18n={`${i18nBase}.factos.${f.chave}`}>{f.valor}</span>
             <span class="fact__r" data-i18n-label={f.rotulo}>{f.rotulo}</span>
           </div>
         ))}
@@ -194,6 +195,7 @@ const seoDescricao = descricaoEmpreendimento(proj);
         title={comNome(textos.contacto.title)}
         texto={comNome(textos.contacto.texto)}
         titleI18nTpl="common.projectDetail.interessadoTitle"
+        titleTplPt={textos.contacto.title}
         textoI18n="common.projectDetail.interessadoTexto"
       />
     </div>

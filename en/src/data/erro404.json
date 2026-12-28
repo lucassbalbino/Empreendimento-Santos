@@ -1,0 +1,22 @@
+{
+  "title": "This page does not exist",
+  "lead": "The address you followed may have changed or may never have existed. Here are the pages that matter.",
+  "destinos": [
+    {
+      "titulo": "Developments in progress",
+      "texto": "What is under development and in design."
+    },
+    {
+      "titulo": "Completed works",
+      "texto": "20 years of developments delivered."
+    },
+    {
+      "titulo": "About Empreendimentos Santos",
+      "texto": "Who we are and how we work."
+    },
+    {
+      "titulo": "Contact",
+      "texto": "Talk to us about your project."
+    }
+  ]
+}

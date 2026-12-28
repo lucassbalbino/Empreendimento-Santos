@@ -235,7 +235,7 @@ console.log('\n=== 11. O aviso segue o idioma escolhido ===');
    texto não estoira — fica em português para um visitante inglês, e uma
    informação legal que a pessoa não lê não a informa de nada. Daí este teste. */
 const dicts = Object.fromEntries(['en', 'fr'].map((l) => [
-  l, JSON.parse(fs.readFileSync(path.join(RAIZ, 'public/i18n', `${l}.json`), 'utf8')).common.cookies,
+  l, JSON.parse(fs.readFileSync(path.join(RAIZ, 'src/i18n', `${l}.json`), 'utf8')).common.cookies,
 ]));
 for (const lang of ['en', 'fr']) {
   const p = await novaPagina();

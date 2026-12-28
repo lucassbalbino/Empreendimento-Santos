@@ -9,20 +9,6 @@
     "paragrafo": "",
     "imagem": "/images/sobre-quem-somos-obra.webp"
   },
-  "oQueFazemos": {
-    "title": "20 anos de solidez",
-    "imagens": {
-      "colunaA": [
-        "/images/empreendimentos/valflores-terraces.webp",
-        "/images/empreendimentos/valflores-terraces-aerea.webp",
-        "/images/empreendimentos/interior-1.webp"
-      ],
-      "colunaB": [
-        "/images/empreendimentos/clt-tojal.webp",
-        "/images/empreendimentos/interior-2.webp"
-      ]
-    }
-  },
   "servicos": {
     "title": "O que nos move",
     "items": [

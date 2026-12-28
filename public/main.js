@@ -131,7 +131,7 @@
 
   // ---------------------------------------------------------------------
   // I18N — troca de idioma PT/EN/FR client-side, sem recarregar a página.
-  // Dicionários estáticos em /i18n/{lang}.json (mesma forma do pt.json).
+  // Dicionários em /i18n/{lang}.json (gerados por src/pages/i18n/[lang].json.js).
   // Elementos marcados com data-i18n="caminho.para.chave" são preenchidos
   // a partir do dicionário do idioma atual (com fallback para PT). Guarda
   // tudo no closure desta IIFE (como lastScrollY) para sobreviver ao
@@ -176,9 +176,21 @@
   // como `fallback`, e em PT é esse que ganha — senão uma edição feita no CMS
   // era substituída pela cópia antiga do pt.json assim que a página carregava.
   // O pt.json só serve de último recurso (chaves sem valor no servidor).
+  //
+  // Em EN/FR, por esta ordem: o campo do painel com a mesma chave
+  // (dict._campos), a tradução do mesmo texto em português (dict._textos) e,
+  // por fim, os textos fixos da interface (src/i18n/), pela chave.
+  function normalizaTexto(s) { return String(s).replace(/\s+/g, ' ').trim(); }
+
   function i18nGet(path, fallback) {
     var lang = getLang();
-    var val = lang !== 'pt' ? getPath(i18nDicts[lang], path) : null;
+    var val = null;
+    if (lang !== 'pt') {
+      var dict = i18nDicts[lang];
+      if (dict && dict._campos) val = dict._campos[path];
+      if (val == null && dict && dict._textos && fallback != null) val = dict._textos[normalizaTexto(fallback)];
+      if (val == null) val = getPath(dict, path);
+    }
     if (val == null) val = fallback;
     if (val == null) val = getPath(i18nDicts.pt, path);
     return val;
@@ -275,7 +287,8 @@
     // Frases com {nome} interpolado (ex.: CTA "Interessado no {nome}?"). Em PT
     // repõe-se o texto do servidor, que já vem interpolado.
     document.querySelectorAll('[data-i18n-tpl]').forEach(function (el) {
-      var val = lang === 'pt' ? el.dataset.i18nPt : i18nGet(el.dataset.i18nTpl, null);
+      // data-i18n-tpl-pt: o modelo em português, antes de interpolar.
+      var val = lang === 'pt' ? el.dataset.i18nPt : i18nGet(el.dataset.i18nTpl, el.dataset.i18nTplPt);
       if (val == null) return;
       var nome = i18nPageVar('nome');
       if (nome != null) val = val.split('{nome}').join(nome);

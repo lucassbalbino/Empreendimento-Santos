@@ -1,5 +1,22 @@
 {
   "common": {
+    "a11y": {
+      "inicio": "Início",
+      "ondeEsta": "Onde está",
+      "ligacoesSecundarias": "Ligações secundárias",
+      "idioma": "Idioma",
+      "menu": "Menu",
+      "telefone": "Telefone",
+      "newsletterEmail": "Email para a newsletter",
+      "subscrever": "Subscrever"
+    },
+    "footerLinks": {
+      "blog": "Blog",
+      "empreendimentos": "Empreendimentos",
+      "obrasConcluidas": "Obras concluídas",
+      "equipa": "Equipa",
+      "contactos": "Contactos"
+    },
     "nav": {
       "sobreNos": "Sobre Nós",
       "portfolio": "Portfólio",
@@ -110,7 +127,7 @@
       "rejeitar": "Rejeitar tudo",
       "personalizar": "Personalizar",
       "painelTitulo": "Definições de cookies",
-      "painelTexto": "Escolha as categorias que autoriza. Os cookies necessários mantêm-se sempre ativos; os restantes ficam desligados até os ligar aqui.",
+      "painelTexto": "Escolha, categoria a categoria, o que autoriza. Pode voltar aqui a qualquer momento pelo rodapé do site.",
       "guardar": "Guardar escolhas",
       "fechar": "Fechar sem guardar",
       "sempreAtivo": "Sempre ativo",
@@ -149,10 +166,22 @@
       "title": "Qualidade — Conforto — Sustentabilidade — Inovação",
       "lead": "Do estudo do terreno à entrega das chaves, a Empreendimentos Santos desenha, constrói e acompanha cada empreendimento com a mesma exigência — para que qualidade, conforto, sustentabilidade e inovação deixem de ser promessas e passem a ser critérios verificáveis em cada metro quadrado.",
       "pilares": [
-        { "title": "Qualidade", "texto": "Cada projeto é acompanhado desde o desenho até à obra concluída, com um controlo rigoroso de materiais e acabamentos em todas as fases." },
-        { "title": "Conforto", "texto": "Espaços pensados para o dia a dia de quem os habita, com uma arquitetura funcional que privilegia luz, circulação e bem-estar." },
-        { "title": "Sustentabilidade", "texto": "Soluções energeticamente eficientes e materiais duráveis, que reduzem o impacto ambiental e os custos de manutenção a longo prazo." },
-        { "title": "Inovação", "texto": "Exploramos novos segmentos e soluções construtivas, antecipando tendências de mercado para dar forma ao próximo passo de cada empreendimento." }
+        {
+          "title": "Qualidade",
+          "texto": "Cada projeto é acompanhado desde o desenho até à obra concluída, com um controlo rigoroso de materiais e acabamentos em todas as fases."
+        },
+        {
+          "title": "Conforto",
+          "texto": "Espaços pensados para o dia a dia de quem os habita, com uma arquitetura funcional que privilegia luz, circulação e bem-estar."
+        },
+        {
+          "title": "Sustentabilidade",
+          "texto": "Soluções energeticamente eficientes e materiais duráveis, que reduzem o impacto ambiental e os custos de manutenção a longo prazo."
+        },
+        {
+          "title": "Inovação",
+          "texto": "Exploramos novos segmentos e soluções construtivas, antecipando tendências de mercado para dar forma ao próximo passo de cada empreendimento."
+        }
       ],
       "statsTitle": "Em números",
       "statsLead": "Duas décadas de experiência traduzidas em resultado. Cada projeto executado, cada metro quadrado construído e cada milhão investido reflete o mesmo compromisso da Empreendimentos Santos com a qualidade e a sustentabilidade.",
@@ -164,19 +193,41 @@
       ]
     },
     "portfolio": { "title": "Empreendimentos em destaque", "botao": "Ver portfólio" },
-    "trackRecord": { "title": "O Nosso Histórico", "lead": "Uma amostra dos empreendimentos já concluídos e entregues. Clique para ver cada um.", "botao": "Ver histórico" },
+    "trackRecord": {
+      "title": "O Nosso Histórico",
+      "lead": "Uma amostra dos empreendimentos já concluídos e entregues.",
+      "botao": "Ver histórico"
+    },
     "faq": {
       "title": "Perguntas frequentes",
       "lead": "Algumas respostas para quem procura conhecer melhor uma empresa de empreendimentos imobiliários — e o que distingue a Empreendimentos Santos.",
       "items": [
-        { "p": "O que faz uma empresa de empreendimentos imobiliários?", "r": "Acompanha todo o processo de criar um imóvel — do estudo do terreno e do projeto de arquitetura à construção, ao controlo de qualidade e cumprimento dos prazos, e à entrega ao cliente. Na Empreendimentos Santos, esse acompanhamento é feito pela mesma equipa do início ao fim, o que reduz desvios entre o que é desenhado e o que é construído." },
-        { "p": "O que distingue a Empreendimentos Santos de outras construtoras?", "r": "20 anos de mercado, uma equipa própria de arquitetura, engenharia, decoração e gestão imobiliária, e um controlo de qualidade que acompanha cada fase da obra — não só a entrega final. É essa continuidade que garante os mesmos critérios de qualidade, conforto e sustentabilidade em cada projeto." },
-        { "p": "Como é garantida a qualidade em cada projeto?", "r": "Cada empreendimento é acompanhado desde o desenho até à obra concluída, com um controlo rigoroso de materiais e acabamentos em todas as fases — a mesma exigência que sustenta os 20 anos de história da empresa." },
-        { "p": "De que forma a sustentabilidade entra nos projetos?", "r": "Priorizamos soluções energeticamente eficientes e materiais duráveis, que reduzem o impacto ambiental e os custos de manutenção a longo prazo — sem abdicar do conforto ou da arquitetura moderna que define cada empreendimento." },
-        { "p": "Como é feita a comercialização dos imóveis?", "r": "A comercialização dos nossos imóveis é assegurada pela SF Properties, a imobiliária que integra a estrutura da nossa empresa. Com uma equipa comercial especializada, garantimos um acompanhamento próximo e personalizado, desde o primeiro contacto até à conclusão do processo de compra, proporcionando aos nossos clientes uma experiência simples, transparente e segura." }
+        {
+          "p": "O que faz uma empresa de empreendimentos imobiliários?",
+          "r": "Acompanha todo o processo de criar um imóvel — do estudo do terreno e do projeto de arquitetura à construção, ao controlo de qualidade e cumprimento dos prazos, e à entrega ao cliente. Na Empreendimentos Santos, esse acompanhamento é feito pela mesma equipa do início ao fim, o que reduz desvios entre o que é desenhado e o que é construído."
+        },
+        {
+          "p": "O que distingue a Empreendimentos Santos de outras construtoras?",
+          "r": "20 anos de mercado, uma equipa própria de arquitetura, engenharia, decoração e gestão imobiliária, e um controlo de qualidade que acompanha cada fase da obra — não só a entrega final. É essa continuidade que garante os mesmos critérios de qualidade, conforto e sustentabilidade em cada projeto."
+        },
+        {
+          "p": "Como é garantida a qualidade em cada projeto?",
+          "r": "Cada empreendimento é acompanhado desde o desenho até à obra concluída, com um controlo rigoroso de materiais e acabamentos em todas as fases — a mesma exigência que sustenta os 20 anos de história da empresa."
+        },
+        {
+          "p": "De que forma a sustentabilidade entra nos projetos?",
+          "r": "Priorizamos soluções energeticamente eficientes e materiais duráveis, que reduzem o impacto ambiental e os custos de manutenção a longo prazo — sem abdicar do conforto ou da arquitetura moderna que define cada empreendimento."
+        },
+        {
+          "p": "Como é feita a comercialização dos imóveis?",
+          "r": "A comercialização dos nossos imóveis é assegurada pela SF Properties, a imobiliária que integra a estrutura da nossa empresa. Com uma equipa comercial especializada, garantimos um acompanhamento próximo e personalizado, desde o primeiro contacto até à conclusão do processo de compra, proporcionando aos nossos clientes uma experiência simples, transparente e segura."
+        }
       ]
     },
-    "contacto": { "title": "Tem interesse num dos nossos projetos?", "texto": "Quer conhecer melhor um dos nossos empreendimentos, agendar uma visita ou falar sobre uma oportunidade de investimento? Deixe-nos os seus dados e a nossa equipa entra em contacto consigo com a maior brevidade." }
+    "contacto": {
+      "title": "Tem interesse num dos nossos projetos?",
+      "texto": "Quer conhecer melhor um dos nossos empreendimentos, agendar uma visita ou falar sobre uma oportunidade de investimento? Deixe-nos os seus dados e a nossa equipa entra em contacto consigo com a maior brevidade."
+    }
   },
   "sobre": {
     "hero": { "title": "Sobre Nós" },
@@ -189,23 +240,52 @@
     "servicos": {
       "title": "O que nos move",
       "items": [
-        { "title": "Na vanguarda da inovação arquitetónica", "texto": "Com vários projetos em carteira, mantemo-nos na vanguarda da inovação arquitetónica, priorizando a qualidade, o conforto e a eficiência energética para garantir a satisfação dos nossos clientes.", "botao": "Ver empreendimentos" },
-        { "title": "Uma abordagem eco-friendly", "texto": "O nosso mais recente projeto foi concebido com materiais sustentáveis, para aliar conforto, bem-estar e arquitetura moderna — reduzindo os custos de manutenção e garantindo o máximo conforto climático.", "botao": "Falar connosco" },
-        { "title": "Responsabilidade social", "texto": "Mais do que construir, queremos contribuir. Em cada projeto, identificamos formas de gerar impacto social, apoiando iniciativas que respondam às necessidades da comunidade envolvente e deixem uma marca positiva em cada lugar onde estamos presentes." }
+        {
+          "title": "Na vanguarda da inovação arquitetónica",
+          "texto": "Com vários projetos em carteira, mantemo-nos na vanguarda da inovação arquitetónica, priorizando a qualidade, o conforto e a eficiência energética para garantir a satisfação dos nossos clientes.",
+          "botao": "Ver empreendimentos"
+        },
+        {
+          "title": "Uma abordagem eco-friendly",
+          "texto": "O nosso mais recente projeto foi concebido com materiais sustentáveis, para aliar conforto, bem-estar e arquitetura moderna — reduzindo os custos de manutenção e garantindo o máximo conforto climático.",
+          "botao": "Falar connosco"
+        },
+        {
+          "title": "Responsabilidade social",
+          "texto": "Mais do que construir, queremos contribuir. Em cada projeto, identificamos formas de gerar impacto social, apoiando iniciativas que respondam às necessidades da comunidade envolvente e deixem uma marca positiva em cada lugar onde estamos presentes."
+        }
       ]
     },
-    "contacto": { "title": "Tem interesse num dos nossos projetos?", "texto": "Conforto, qualidade e sustentabilidade orientam cada projeto que desenvolvemos. Fale connosco sobre o empreendimento que procura e a nossa equipa responde-lhe com a maior brevidade." }
+    "contacto": {
+      "title": "Tem interesse num dos nossos projetos?",
+      "texto": "Conforto, qualidade e sustentabilidade orientam cada projeto que desenvolvemos. Fale connosco sobre o empreendimento que procura e a nossa equipa responde-lhe com a maior brevidade."
+    }
   },
   "historico": {
     "hero": { "title": "Histórico" },
-    "concluidos": { "title": "20 anos a construir e a entregar", "lead": "Empreendimentos vendidos, de 2006 aos dias de hoje — dos já entregues aos que ainda estão em construção. Clique num projeto para ver os detalhes." },
-    "contacto": { "title": "Tem interesse num dos nossos projetos?", "texto": "Há 20 anos que construímos e entregamos casas com a mesma exigência. Se procura a sua, fale connosco para conhecer os empreendimentos em curso e os próximos projetos." }
+    "concluidos": {
+      "title": "20 anos a construir e a entregar",
+      "lead": "Empreendimentos vendidos, de 2006 aos dias de hoje — dos já entregues aos que ainda estão em construção. Clique num projeto para ver os detalhes."
+    },
+    "contacto": {
+      "title": "Tem interesse num dos nossos projetos?",
+      "texto": "Há 20 anos que construímos e entregamos casas com a mesma exigência. Se procura a sua, fale connosco para conhecer os empreendimentos em curso e os próximos projetos."
+    }
   },
   "portfolio": {
     "hero": { "title": "Portfólio" },
-    "emDesenvolvimento": { "title": "Projetos em desenvolvimento", "lead": "Empreendimentos em construção, em comercialização ou destinados a arrendamento" },
-    "futuros": { "title": "Projetos futuros", "lead": "Vários projetos em carteira, na vanguarda da inovação arquitetónica" },
-    "contacto": { "title": "Tem interesse num dos nossos projetos?", "texto": "Fale connosco para pedir mais informações e plantas, ou para agendar uma visita a um dos nossos empreendimentos. A nossa equipa responde-lhe com a maior brevidade." }
+    "emDesenvolvimento": {
+      "title": "Projetos em desenvolvimento",
+      "lead": "Empreendimentos em construção, em comercialização ou destinados a arrendamento"
+    },
+    "futuros": {
+      "title": "Projetos futuros",
+      "lead": "Vários projetos em carteira, na vanguarda da inovação arquitetónica"
+    },
+    "contacto": {
+      "title": "Tem interesse num dos nossos projetos?",
+      "texto": "Fale connosco para pedir mais informações e plantas, ou para agendar uma visita a um dos nossos empreendimentos. A nossa equipa responde-lhe com a maior brevidade."
+    }
   },
   "equipa": {
     "hero": { "title": "Equipa" },
@@ -254,15 +334,24 @@
         }
       ]
     },
-    "contacto": { "title": "Tem interesse num dos nossos projetos?", "texto": "Por trás de cada empreendimento está a equipa que acabou de conhecer. Fale connosco sobre o projeto que procura ou sobre qualquer outra questão — respondemos a todos os pedidos com a maior brevidade." }
+    "contacto": {
+      "title": "Tem interesse num dos nossos projetos?",
+      "texto": "Por trás de cada empreendimento está a equipa que acabou de conhecer. Fale connosco sobre o projeto que procura ou sobre qualquer outra questão — respondemos a todos os pedidos com a maior brevidade."
+    }
   },
   "contactos": {
     "hero": { "title": "Contactos" },
-    "contacto": { "title": "Tem interesse num dos nossos projetos?", "texto": "Seja para conhecer um empreendimento, agendar uma visita ou esclarecer uma dúvida, preencha o formulário e a nossa equipa responde-lhe com a maior brevidade. Se preferir, ligue-nos ou escreva-nos diretamente para os contactos abaixo.", "intro": "Entre em contacto connosco" },
+    "contacto": {
+      "title": "Tem interesse num dos nossos projetos?",
+      "texto": "Seja para conhecer um empreendimento, agendar uma visita ou esclarecer uma dúvida, preencha o formulário e a nossa equipa responde-lhe com a maior brevidade. Se preferir, ligue-nos ou escreva-nos diretamente para os contactos abaixo.",
+      "intro": "Entre em contacto connosco"
+    },
     "onde": { "title": "Onde Estamos" }
   },
   "site": {
     "footer": {
+      "telefones": [{ "label": "Contacto geral" }, { "label": "Departamento Comercial" }],
+      "copyright": "© 2026 Empreendimentos Santos — Todos os direitos reservados",
       "blurb": "Construir não é só erguer paredes, é elevar confiança.",
       "morada": "Rua do Centro Empresarial, Escritório 7, Esc 1.1\n2710-692 Sintra\nPortugal",
       "assinatura": "Qualidade · Conforto · Sustentabilidade"
@@ -277,7 +366,14 @@
       "comercial": "Vendido",
       "entrega": "Concluído em 2006",
       "resumo": "10 apartamentos de tipologia T2 e T3, em Loures. O primeiro empreendimento do grupo e o início de um percurso de 20 anos no mercado imobiliário.",
-      "factos": ["Loures", "T2 e T3", "10 apartamentos", "Vendido", "Logo Existo", "SF Properties"]
+      "factos": {
+        "localizacao": "Loures",
+        "tipologia": "T2 e T3",
+        "unidades": "10 apartamentos",
+        "estado": "Vendido",
+        "arquitecto": "Logo Existo",
+        "comercializacao": "SF Properties"
+      }
     },
     "condominio-casas-da-murteira": {
       "nome": "Condomínio Casas da Murteira",
@@ -287,7 +383,14 @@
       "comercial": "Vendido",
       "entrega": "Concluído em 2007",
       "resumo": "Condomínio residencial de 10 moradias, Casas da Murteira, com espaços privilegiados e integrados na paisagem, localizado numa encosta.",
-      "factos": ["Loures", "T3 e T4", "10 moradias", "Vendido", "Logo Existo", "SF Properties"]
+      "factos": {
+        "localizacao": "Loures",
+        "tipologia": "T3 e T4",
+        "unidades": "10 moradias",
+        "estado": "Vendido",
+        "arquitecto": "Logo Existo",
+        "comercializacao": "SF Properties"
+      }
     },
     "condominio-das-almoinhas": {
       "nome": "Condomínio das Almoinhas",
@@ -297,7 +400,14 @@
       "comercial": "Vendido",
       "entrega": "Concluído em 2008",
       "resumo": "Direcionado ao segmento médio/alto do mercado habitacional, as 7 moradias caracterizam-se por linhas contemporâneas que privilegiam o espaço interior e a luz natural, resultante de amplas clarabóias, grandes vãos envidraçados, mezanine e fluidez do espaço aberto.",
-      "factos": ["Loures", "T4", "7 moradias", "Vendido", "Logo Existo", "SF Properties"]
+      "factos": {
+        "localizacao": "Loures",
+        "tipologia": "T4",
+        "unidades": "7 moradias",
+        "estado": "Vendido",
+        "arquitecto": "Logo Existo",
+        "comercializacao": "SF Properties"
+      }
     },
     "condominio-casas-da-fonte-velha": {
       "nome": "Condomínio Casas da Fonte Velha",
@@ -307,7 +417,14 @@
       "comercial": "Vendido",
       "entrega": "Concluído em 2009",
       "resumo": "Condomínio residencial de 16 moradias, com espaços abertos e pátios interiores. Todos os espaços foram cuidadosamente desenhados nos acabamentos e texturas, criando um ambiente nobre e confortável.",
-      "factos": ["Loures", "T4", "16 moradias", "Vendido", "Logo Existo", "SF Properties"]
+      "factos": {
+        "localizacao": "Loures",
+        "tipologia": "T4",
+        "unidades": "16 moradias",
+        "estado": "Vendido",
+        "arquitecto": "Logo Existo",
+        "comercializacao": "SF Properties"
+      }
     },
     "condominio-santos-murteira-ii": {
       "nome": "Condomínio Casas da Murteira II",
@@ -317,7 +434,14 @@
       "comercial": "Vendido",
       "entrega": "Concluído em 2017",
       "resumo": "Condomínio Casas da Murteira II, com 11 moradias térreas isoladas de tipologia T4 e T5, com piscina privativa em cada unidade, valorizando o pátio como elemento gerador do espaço residencial, promovendo privacidade, qualidade de vida e relação com a luz natural.",
-      "factos": ["Murteira, Loures", "T4 e T5", "11 moradias", "Vendido", "Logo Existo", "SF Properties"]
+      "factos": {
+        "localizacao": "Murteira, Loures",
+        "tipologia": "T4 e T5",
+        "unidades": "11 moradias",
+        "estado": "Vendido",
+        "arquitecto": "Logo Existo",
+        "comercializacao": "SF Properties"
+      }
     },
     "condominio-santos-malhapao": {
       "nome": "Condomínio Santos — Malhapão",
@@ -327,7 +451,14 @@
       "comercial": "Vendido",
       "entrega": "Concluído em 2020",
       "resumo": "Condomínio privado de 8 moradias com tipologia T4 e T5, com piscina privativa em cada fração, valorizando o pátio como elemento gerador do espaço residencial, promovendo privacidade, qualidade de vida e relação com a luz natural.",
-      "factos": ["Malhapão, Loures", "T4 e T5", "8 moradias", "Vendido", "Logo Existo", "SF Properties"]
+      "factos": {
+        "localizacao": "Malhapão, Loures",
+        "tipologia": "T4 e T5",
+        "unidades": "8 moradias",
+        "estado": "Vendido",
+        "arquitecto": "Logo Existo",
+        "comercializacao": "SF Properties"
+      }
     },
     "condominio-santos-moradia-isolada-t5": {
       "nome": "Condomínio Santos — Moradia Isolada T5",
@@ -337,7 +468,14 @@
       "comercial": "Vendido",
       "entrega": "Concluído em 2021",
       "resumo": "Moradia de 5 quartos com piscina privativa que valoriza o pátio como gerador do espaço residencial, promovendo privacidade, qualidade de vida e relação com a luz natural.",
-      "factos": ["Loures", "T5", "1 moradia", "Vendido", "Logo Existo", "SF Properties"]
+      "factos": {
+        "localizacao": "Loures",
+        "tipologia": "T5",
+        "unidades": "1 moradia",
+        "estado": "Vendido",
+        "arquitecto": "Logo Existo",
+        "comercializacao": "SF Properties"
+      }
     },
     "condominio-tojalinho": {
       "nome": "Condomínio Tojalinho",
@@ -347,7 +485,14 @@
       "comercial": "Vendido",
       "entrega": "Concluído em 2022",
       "resumo": "Condomínio fechado com 3 moradias de tipologia T4, no Tojalinho, Loures.",
-      "factos": ["Tojalinho, Loures", "T4", "3 moradias", "Vendido", "Logo Existo", "SF Properties"]
+      "factos": {
+        "localizacao": "Tojalinho, Loures",
+        "tipologia": "T4",
+        "unidades": "3 moradias",
+        "estado": "Vendido",
+        "arquitecto": "Logo Existo",
+        "comercializacao": "SF Properties"
+      }
     },
     "condominio-albarraque": {
       "nome": "Condomínio Albarraque",
@@ -357,7 +502,14 @@
       "comercial": "Vendido",
       "entrega": "Concluído em 2023",
       "resumo": "Em fase de projeto, em conjunto com entidades (Câmara Municipal e outras), o condomínio Santos — Sintra prevê 9 moradias T4 com piscina privativa em cada fração, promovendo privacidade, qualidade de vida e relação com a luz natural.",
-      "factos": ["Albarraque, Sintra", "T4", "9 moradias", "Vendido", "Logo Existo", "SF Properties"]
+      "factos": {
+        "localizacao": "Albarraque, Sintra",
+        "tipologia": "T4",
+        "unidades": "9 moradias",
+        "estado": "Vendido",
+        "arquitecto": "Logo Existo",
+        "comercializacao": "SF Properties"
+      }
     },
     "empreendimento-residencial-11-villas": {
       "nome": "Empreendimento Residencial 11 Villas",
@@ -367,7 +519,14 @@
       "comercial": "Vendido",
       "entrega": "Concluído em 2023",
       "resumo": "Em fase de construção, o condomínio Santos prevê 11 moradias de tipologia T4 e T5 com piscina privativa em cada unidade, valorizando o pátio como elemento gerador do espaço residencial.",
-      "factos": ["Loures", "T4 e T5", "11 moradias", "Vendido", "Logo Existo", "SF Properties"]
+      "factos": {
+        "localizacao": "Loures",
+        "tipologia": "T4 e T5",
+        "unidades": "11 moradias",
+        "estado": "Vendido",
+        "arquitecto": "Logo Existo",
+        "comercializacao": "SF Properties"
+      }
     },
     "moradia-unifamiliar-santo-antao-do-tojal": {
       "nome": "Moradia Unifamiliar",
@@ -377,7 +536,14 @@
       "comercial": "Vendido",
       "entrega": "Concluído em 2026",
       "resumo": "Em fase de construção, moradia de 4 quartos com piscina privativa, valorizando o pátio como elemento do espaço residencial, promovendo privacidade, qualidade de vida e relação com a luz natural.",
-      "factos": ["St. Antão do Tojal, Loures", "T4", "1 moradia", "Vendido", "Logo Existo", "SF Properties"]
+      "factos": {
+        "localizacao": "St. Antão do Tojal, Loures",
+        "tipologia": "T4",
+        "unidades": "1 moradia",
+        "estado": "Vendido",
+        "arquitecto": "Logo Existo",
+        "comercializacao": "SF Properties"
+      }
     },
     "valflores-terraces": {
       "nome": "Valflores Terraces",
@@ -387,8 +553,14 @@
       "comercial": "Em comercialização",
       "entrega": "Em construção · 2026",
       "resumo": "Edifício com 39 apartamentos T3, T3 duplex, T4, T4 duplex e T5 premium, com amplas áreas interiores e exteriores e excelente vista sobre a paisagem. Os apartamentos dos pisos superiores têm piscina exterior ajardinada. Vista desafogada e amplas varandas com vista para o Rio Tejo. Acabamentos interiores elegantes e nobres, espaços confortáveis e contemporâneos, ricos em luz natural.",
-      "factos": ["Sta. Iria de Azóia, Loures", "T3 a T5", "39 apartamentos", "Em construção", "Logo Existo", "SF Properties"],
-      "proximidades": [{ "local": "Palácio de Valflores" }, { "local": "Piscinas" }, { "local": "Colégio Bartolomeu Dias" }, { "local": "Mercadona" }, { "local": "Intermarché" }, { "local": "Pingo Doce" }, { "local": "LIDL" }, { "local": "Estação de Santa Iria" }, { "local": "Aeroporto de Lisboa" }]
+      "factos": {
+        "localizacao": "Sta. Iria de Azóia, Loures",
+        "tipologia": "T3 a T5",
+        "unidades": "39 apartamentos",
+        "estado": "Em construção",
+        "arquitecto": "Logo Existo",
+        "comercializacao": "SF Properties"
+      }
     },
     "clt-centro-logistico-do-tojal": {
       "nome": "CLT — Centro Logístico do Tojal",
@@ -398,7 +570,14 @@
       "comercial": "Em comercialização",
       "entrega": "Em construção · 2026 e 2027",
       "resumo": "Novos armazéns de arquitetura moderna, inseridos em complexo empresarial vedado, com um total de 36.000 m² de espaço industrial, em Santo Antão do Tojal, Loures. Áreas de 1.000 m² por armazém, 10 m de pé-direito, instalações sanitárias, escritório de 100 m² em open space (mezanine) e casa de banho, docas de carga e descarga para camiões e estacionamento exterior.",
-      "factos": ["St. Antão do Tojal, Loures", "Armazéns · 36.000 m²", "27 armazéns", "Em construção", "Carlos Florindo", "SF Properties"]
+      "factos": {
+        "localizacao": "St. Antão do Tojal, Loures",
+        "tipologia": "Armazéns · 36.000 m²",
+        "unidades": "27 armazéns",
+        "estado": "Em construção",
+        "arquitecto": "Carlos Florindo",
+        "comercializacao": "SF Properties"
+      }
     },
     "valflores-residence": {
       "nome": "Valflores Residence",
@@ -408,8 +587,14 @@
       "comercial": "Arrendamento",
       "entrega": "Previsão 2028",
       "resumo": "Em Santa Iria de Azóia, a três minutos do Palácio de Valflores, o Valflores Residence vai reunir 39 apartamentos T2 com arquitetura do atelier Logo Existo, pensados para arrendamento — o novo segmento de mercado que a Empreendimentos Santos está a desenvolver. A localização tem o essencial do dia a dia por perto: o Colégio Bartolomeu Dias e as piscinas a três minutos, os supermercados Mercadona, Intermarché, Pingo Doce e LIDL a quatro ou cinco, a estação de comboios de Santa Iria a cinco e o Aeroporto de Lisboa a doze. A conclusão está prevista para 2028.",
-      "factos": ["Santa Iria de Azóia, Loures", "T2", "39 apartamentos", "Em construção", "Logo Existo", "SF Properties"],
-      "proximidades": [{ "local": "Palácio de Valflores" }, { "local": "Piscinas" }, { "local": "Colégio Bartolomeu Dias" }, { "local": "Mercadona" }, { "local": "Intermarché" }, { "local": "Pingo Doce" }, { "local": "LIDL" }, { "local": "Estação de Santa Iria" }, { "local": "Aeroporto de Lisboa" }]
+      "factos": {
+        "localizacao": "Santa Iria de Azóia, Loures",
+        "tipologia": "T2",
+        "unidades": "39 apartamentos",
+        "estado": "Em construção",
+        "arquitecto": "Logo Existo",
+        "comercializacao": "SF Properties"
+      }
     },
     "pinteus-residence": {
       "nome": "Pinteus Residence",
@@ -419,7 +604,14 @@
       "comercial": "Arrendamento",
       "entrega": "Previsão 2029",
       "resumo": "Como em todos os nossos empreendimentos, o Pinteus Residence nasce de uma visão centrada no novo segmento de mercado que a Empreendimentos Santos está a desenvolver.",
-      "factos": ["St. Antão do Tojal, Loures", "T2", "14 apartamentos", "Em projeto", "Logo Existo", "SF Properties"]
+      "factos": {
+        "localizacao": "St. Antão do Tojal, Loures",
+        "tipologia": "T2",
+        "unidades": "14 apartamentos",
+        "estado": "Em projeto",
+        "arquitecto": "Logo Existo",
+        "comercializacao": "SF Properties"
+      }
     },
     "empreendimento-loures-residencial": {
       "nome": "Viver",
@@ -429,8 +621,14 @@
       "comercial": "Habitação",
       "entrega": "Previsão 2029",
       "resumo": "Condomínio fechado de alto padrão e inovação com 151 apartamentos de tipologias T1, T2, T3, T5 e T6, destinado à habitação.",
-      "factos": ["Loures", "T1, T2, T3, T5 e T6", "151 apartamentos", "Em projeto", "Logo Existo", "SF Properties"],
-      "proximidades": [{ "local": "LIDL" }, { "local": "Escola Secundária Luís de Sttau Monteiro" }, { "local": "Piscinas Municipais de Loures" }, { "local": "Pavilhão Paz e Amizade" }, { "local": "Centro de Saúde de Loures" }, { "local": "Parque da Cidade de Loures" }, { "local": "LoureShopping" }, { "local": "Estádio Municipal de Loures" }]
+      "factos": {
+        "localizacao": "Loures",
+        "tipologia": "T1, T2, T3, T5 e T6",
+        "unidades": "151 apartamentos",
+        "estado": "Em projeto",
+        "arquitecto": "Logo Existo",
+        "comercializacao": "SF Properties"
+      }
     },
     "empreendimento-loures-hotel": {
       "nome": "Collection Hotel",
@@ -441,8 +639,14 @@
       "entrega": "Previsão 2030",
       "resumo": "Hotel de arquitetura moderna, com 105 quartos, restaurante temático, salas de conferências, restaurante rooftop e piscina, concebido para proporcionar uma experiência diferenciadora de conforto e sofisticação.",
       "paragrafo": "O Collection Hotel destaca-se pela combinação entre inovação, qualidade e sustentabilidade, oferecendo espaços e serviços pensados para elevar a experiência de cada hóspede.",
-      "factos": ["Loures", "Hotel · 105 quartos", "105 quartos", "Em projeto", "Logo Existo", "SF Properties"],
-      "proximidades": [{ "local": "LIDL" }, { "local": "Escola Secundária Luís de Sttau Monteiro" }, { "local": "Piscinas Municipais de Loures" }, { "local": "Pavilhão Paz e Amizade" }, { "local": "Centro de Saúde de Loures" }, { "local": "Parque da Cidade de Loures" }, { "local": "LoureShopping" }, { "local": "Estádio Municipal de Loures" }]
+      "factos": {
+        "localizacao": "Loures",
+        "tipologia": "Hotel · 105 quartos",
+        "unidades": "105 quartos",
+        "estado": "Em projeto",
+        "arquitecto": "Logo Existo",
+        "comercializacao": "SF Properties"
+      }
     },
     "quinta-das-amoreiras": {
       "nome": "Quinta das Amoreiras",
@@ -453,8 +657,24 @@
       "entrega": "Previsão 2030/2035",
       "resumo": "Mais do que um empreendimento, a Quinta das Amoreiras afirma-se como uma nova referência no panorama imobiliário nacional. Um projeto de dimensão e inovação excecionais, que integra vários condomínios fechados, 600 apartamentos, hotel e espaços comerciais, onde a natureza, a vista sobre o rio e a arquitetura se unem num conceito de vida diferenciador.",
       "paragrafo": "Este projeto reflete uma visão inovadora do setor imobiliário, onde a qualidade, a sustentabilidade e a inovação se unem para criar um conceito habitacional diferenciador, pensado para as próximas gerações.",
-      "factos": ["Santa Iria de Azóia", "T1 a T5", "600 apartamentos", "Em projeto", "Logo Existo", "SF Properties"],
-      "proximidades": [{ "local": "Palácio de Valflores" }, { "local": "Piscinas" }, { "local": "Colégio Bartolomeu Dias" }, { "local": "Mercadona" }, { "local": "Intermarché" }, { "local": "Pingo Doce" }, { "local": "LIDL" }, { "local": "Estação de Santa Iria" }, { "local": "Aeroporto de Lisboa" }]
+      "factos": {
+        "localizacao": "Santa Iria de Azóia",
+        "tipologia": "T1 a T5",
+        "unidades": "600 apartamentos",
+        "estado": "Em projeto",
+        "arquitecto": "Logo Existo",
+        "comercializacao": "SF Properties"
+      }
     }
+  },
+  "erro404": {
+    "title": "Esta página não existe",
+    "lead": "O endereço que seguiu pode ter mudado ou nunca ter existido. Aqui ficam os caminhos que interessam.",
+    "destinos": [
+      { "titulo": "Empreendimentos em curso", "texto": "O que está em desenvolvimento e em projeto." },
+      { "titulo": "Obras concluídas", "texto": "20 anos de empreendimentos entregues." },
+      { "titulo": "Sobre a Empreendimentos Santos", "texto": "Quem somos e como trabalhamos." },
+      { "titulo": "Contactos", "texto": "Fale connosco sobre o seu projeto." }
+    ]
   }
 }

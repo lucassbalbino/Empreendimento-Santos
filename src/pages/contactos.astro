@@ -58,7 +58,7 @@ const mapaSrc = lat != null && lon != null
           </div>
           <div class="split__media">
             {mapaSrc
-              ? <iframe class="split__mapa" src={mapaSrc} title={contactos.onde.mapaLabel} loading="lazy" referrerpolicy="no-referrer"></iframe>
+              ? <iframe class="split__mapa" src={mapaSrc} title={contactos.onde.mapaLabel} data-i18n="contactos.onde.mapaLabel" data-i18n-attr="title" loading="lazy" referrerpolicy="no-referrer"></iframe>
               : <div class="ph ph--dark" data-label={contactos.onde.mapaLabel}></div>}
           </div>
         </div>

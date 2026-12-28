@@ -1,0 +1,45 @@
+{
+  "menu": {
+    "sobreNos": "About Us",
+    "portfolio": "Portfolio",
+    "historico": "Track Record",
+    "equipa": "Team",
+    "contactos": "Contact"
+  },
+  "formulario": {
+    "nome": "Name",
+    "nomePlaceholder": "Your name",
+    "emailPlaceholder": "your.email@example.com",
+    "telefone": "Phone",
+    "assunto": "Subject",
+    "assuntoPlaceholder": "Select — Subject",
+    "assuntoEmpreendimentos": "Developments",
+    "assuntoInvestimento": "Investment",
+    "assuntoOutro": "Other subject",
+    "mensagem": "Message",
+    "mensagemPlaceholder": "Write your message here…",
+    "consent": "I authorise the processing of my data for contact purposes, in accordance with the",
+    "submit": "Send message",
+    "email": "Email"
+  },
+  "footer": {
+    "blurb": "Building isn't just raising walls, it's raising trust.",
+    "telefones": [
+      {
+        "label": "General enquiries"
+      },
+      {
+        "label": "Sales Department"
+      }
+    ],
+    "copyright": "© 2026 Empreendimentos Santos — All rights reserved",
+    "assinatura": "Quality · Comfort · Sustainability",
+    "links": {
+      "empreendimentos": "Developments",
+      "obrasConcluidas": "Completed works",
+      "equipa": "Team",
+      "contactos": "Contact",
+      "blog": "Blog"
+    }
+  }
+}

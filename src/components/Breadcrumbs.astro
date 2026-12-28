@@ -9,15 +9,28 @@
  *
  * O último item não é link: é onde o utilizador está.
  */
+import site from '../data/site.json';
 const { itens = [] } = Astro.props;
+
+/* Tradução das migalhas fixas (as páginas-mãe). O último item — o nome do
+   empreendimento ou do artigo — traduz-se pela própria página, se tiver. */
+const I18N = {
+  '/': 'common.a11y.inicio',
+  '/portfolio': 'common.nav.portfolio',
+  '/historico': 'common.nav.historico',
+};
+/* Portfólio e Histórico mostram o nome do menu (site.json > menu): partilham a
+   chave de tradução com ele, e uma chave não pode ter dois textos PT — senão o
+   scripts/traduzir.mjs não sabe qual traduzir. */
+const NOME_MENU = { '/portfolio': site.menu.portfolio, '/historico': site.menu.historico };
 ---
 {itens.length > 1 && (
-  <nav class="crumbs" aria-label="Onde está">
+  <nav class="crumbs" aria-label="Onde está" data-i18n="common.a11y.ondeEsta" data-i18n-attr="aria-label">
     <ol class="crumbs__list">
       {itens.map((it, i) => (
         <li class="crumbs__item">
           {i < itens.length - 1
-            ? <a class="crumbs__link" href={it.caminho}>{it.nome}</a>
+            ? <a class="crumbs__link" href={it.caminho} data-i18n={I18N[it.caminho]}>{NOME_MENU[it.caminho] ?? it.nome}</a>
             : <span class="crumbs__atual" aria-current="page">{it.nome}</span>}
         </li>
       ))}

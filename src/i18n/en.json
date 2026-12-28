@@ -1,0 +1,80 @@
+{
+  "_textos": {
+    "Em projeto": "In planning",
+    "Em construção": "Under construction",
+    "Concluído": "Completed",
+    "Vendido": "Sold"
+  },
+  "_entrega": {
+    "Em projeto": "Expected {ano}",
+    "Em construção": "Under construction · {ano}",
+    "Concluído": "Completed in {ano}"
+  },
+  "common": {
+    "a11y": {
+      "inicio": "Home",
+      "ondeEsta": "You are here",
+      "ligacoesSecundarias": "Secondary links",
+      "idioma": "Language",
+      "menu": "Menu",
+      "newsletterEmail": "Email for the newsletter",
+      "subscrever": "Subscribe"
+    },
+    "footerLinks": { "blog": "Blog" },
+    "nav": { "sfProperties": "SF Properties" },
+    "langNames": { "pt": "Português", "en": "English", "fr": "Français" },
+    "langCodes": { "pt": "PT", "en": "EN", "fr": "FR" },
+    "hero": { "scroll": "Scroll" },
+    "footer": {
+      "moradaLabel": "Address",
+      "newsletterLabel": "Newsletter",
+      "newsletterTelefone": "+351 912 345 678",
+      "newsletterConsent": "I agree to receive news and communications from Empreendimentos Santos.",
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "linkedin": "LinkedIn",
+      "sfProperties": "SF Properties",
+      "comercializacao": "Sales"
+    },
+    "contactForm": { "email": "Email", "telefonePlaceholder": "+351 912 345 678" },
+    "seam": { "emNumeros": "By the Numbers" },
+    "slider": { "prev": "Previous development", "next": "Next development" },
+    "plans": { "prev": "Previous image", "next": "Next image", "item": "Image" },
+    "testimonials": { "prev": "Previous testimonial", "next": "Next testimonial" },
+    "emodal": {
+      "close": "Close",
+      "provisoria": "Placeholder image",
+      "sobre": "About the development",
+      "empreendimentoFallback": "Development"
+    },
+    "projectDetail": { "apartamentos": { "verPlanta": "View floor plan (PDF)" }, "provisoria": "Placeholder image" },
+    "factLabels": {
+      "Localização": "Location",
+      "Unidades": "Units",
+      "Tipologia": "Typology",
+      "Estado": "Status",
+      "Arquiteto": "Architect",
+      "Comercialização": "Marketed by",
+      "Disponível": "Available",
+      "Reservado": "Reserved",
+      "Vendido": "Sold"
+    },
+    "cookies": {
+      "titulo": "Cookies on this site",
+      "texto": "We store on your device what the site needs to work and to record this choice. Statistics and marketing cookies are only used with your consent.",
+      "aceitar": "Accept all",
+      "rejeitar": "Reject all",
+      "personalizar": "Customise",
+      "painelTitulo": "Cookie settings",
+      "painelTexto": "Choose, category by category, what you allow. You can come back here at any time from the site footer.",
+      "guardar": "Save choices",
+      "fechar": "Close without saving",
+      "sempreAtivo": "Always on",
+      "verPolitica": "Cookie Policy",
+      "verPrivacidade": "Privacy Policy",
+      "definicoes": "Cookie settings",
+      "categorias": { "marketing": { "nome": "Marketing" } }
+    }
+  },
+  "home": { "hero": { "title": "Santos Development" } }
+}

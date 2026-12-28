@@ -248,7 +248,6 @@ const modalData = concluidos.map((p) => ({
         var estado = tp(p, 'estado', p.estado);
         var entrega = tp(p, 'entrega', p.entrega);
         var resumo = tp(p, 'resumo', p.resumo);
-        var factosValores = tp(p, 'factos', (p.factos || []).map(function (f) { return f.valor; }));
 
         if (resetGallery !== false) {
           gallery = [p.imagem].concat(p.galeria || []).filter(Boolean);
@@ -268,10 +267,11 @@ const modalData = concluidos.map((p) => ({
         });
 
         el.facts.textContent = '';
-        (p.factos || []).forEach(function (f, i) {
+        (p.factos || []).forEach(function (f) {
           if (f.rotulo === 'Arquitetura' || f.rotulo === 'Estado') return;
           var rotulo = window.__amsI18n ? window.__amsI18n.factLabel(f.rotulo) : f.rotulo;
-          var valor = (factosValores && factosValores[i] != null) ? factosValores[i] : f.valor;
+          // Tradução por chave (localizacao, estado…), nunca pela posição da linha.
+          var valor = tp(p, 'factos.' + f.chave, f.valor);
           el.facts.appendChild(factRow(rotulo, valor));
         });
       }

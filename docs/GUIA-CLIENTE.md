@@ -12,7 +12,8 @@ em código. Tudo o que você salvar entra no ar automaticamente.
 3. Você verá a lista de coleções: uma por página (**Início**, **Portfólio**,
    **Sobre Nós**, **Histórico**, **Equipa**, **Contactos**, **Blog**), mais
    **Empreendimentos**, **Página de empreendimento (textos comuns)**,
-   **Geral (rodapé)**, **SEO** e **Cookies**.
+   **Geral (menu, rodapé e formulário)**, **Página não encontrada (404)**,
+   **SEO** e **Cookies**.
 
 > Na demonstração local, abra `http://localhost:4321/admin/index.html` depois de
 > iniciar o site (veja o README/PUBLICACAO).
@@ -30,7 +31,7 @@ em código. Tudo o que você salvar entra no ar automaticamente.
 2. Clique nele, escolha **enviar imagem** e selecione o arquivo do seu computador.
 3. **Salvar / Publicar**.
 
-Nota: em **Sobre Nós → 20 anos de solidez**, as fotos da grelha (2 colunas) trocam-se da mesma forma. Os números dessa secção são os mesmos da **Início → O Que Fazemos → Números**.
+Nota: em **Início → Em números (secção castanha)**, as fotos das 2 colunas trocam-se da mesma forma. Os contadores ao lado editam-se em **Início → O Que Fazemos → Números**.
 
 ## 4. Empreendimentos: criar e mudar de fase
 
@@ -80,19 +81,41 @@ Passo a passo:
 Para **remover**, clique no ícone de lixeira do item. Para **reordenar**,
 arraste pelo punho (ícone de arrastar).
 
-## 6. O que você NÃO edita pelo painel (peça ao desenvolvedor)
+## 6. Inglês e francês
+
+O site tem três línguas, e **cada texto tem de existir nas três**. Você escreve
+em português e preenche a tradução no mesmo campo:
+
+1. Abra o conteúdo (ex.: um empreendimento, ou **Início**).
+2. No topo do editor, escolha a língua (**EN** ou **FR**). Pode ver o português
+   ao lado, para traduzir frase a frase.
+3. Preencha os campos de texto nessa língua. Fotos, links e números não
+   aparecem: são os mesmos nas três línguas.
+4. **Salvar / Publicar**.
+
+Bom saber:
+- **O painel não deixa salvar sem o inglês e o francês.** Se faltar algum, o
+  campo fica assinalado a vermelho nessa língua. Nomes próprios (de pessoas ou
+  de empreendimentos) e coisas como «T3» escrevem-se iguais nas três.
+- **Ao mudar um texto em português, a tradução não muda sozinha.** O painel não
+  tem como saber que ficou desatualizada: abra sempre o EN e o FR e atualize-os
+  antes de salvar.
+- **Empreendimento novo:** abre já com as três línguas. Traduza o nome (ou
+  repita-o), a tipologia, as unidades e o resumo. O estado da obra e a frase de
+  entrega («Em construção · 2029») traduzem-se sozinhos.
+
+## 7. O que você NÃO edita pelo painel (peça ao desenvolvedor)
 
 - Criar um **tipo de seção novo** que ainda não existe (ex.: "Depoimentos").
 - Mudar o **layout / design / cores**.
-- Os **textos de interface** (menu, formulário de contacto, rótulos de secção)
-  e o texto das **políticas de privacidade e de cookies**.
-- As **traduções em inglês e francês**: ao editar um texto em português, a
-  versão EN/FR não se atualiza sozinha.
+- O texto das **políticas de privacidade e de cookies**.
+- Os poucos **textos fixos da interface** que não estão no painel (ex.: os
+  avisos de cookies e os nomes dos campos da ficha técnica).
 
 > Regra simples: **"mais um da mesma família" (outro projeto, outro serviço) você
 > faz sozinho.** Inventar uma família nova é trabalho de desenvolvimento.
 
-## 7. Dúvidas comuns
+## 8. Dúvidas comuns
 
 - **Errei, e agora?** Toda alteração fica registrada no histórico (Git) e pode
   ser revertida. Nada se perde.

@@ -1,0 +1,17 @@
+{
+  "hero": {
+    "title": "Portfolio"
+  },
+  "emDesenvolvimento": {
+    "title": "Projects under development",
+    "lead": "Developments under construction, for sale, or intended for rent"
+  },
+  "futuros": {
+    "title": "Future projects",
+    "lead": "Several projects in the pipeline, at the forefront of architectural innovation"
+  },
+  "contacto": {
+    "title": "Interested in one of our projects?",
+    "texto": "Get in touch to request more information and floor plans, or to schedule a visit to one of our developments. Our team will get back to you as soon as possible."
+  }
+}

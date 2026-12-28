@@ -13,6 +13,17 @@ public_folder: "/images"
 
 # Idioma do painel
 locale: pt
+# Traduções (EN/FR) preenchidas à mão no painel. O português fica onde sempre
+# esteve; as traduções vão para en/src/... e fr/src/..., com a mesma árvore.
+# Só os campos com `i18n: true` se traduzem. Um campo obrigatório é-o nas três
+# línguas: o painel não deixa guardar sem o EN e o FR preenchidos. Entradas
+# novas abrem já com as três línguas ativas (initial_locales). Ver docs/TRADUCAO.md.
+i18n:
+  structure: multiple_root_folders
+  locales: [pt, en, fr]
+  default_locale: pt
+  omit_default_locale_from_file_path: true
+  initial_locales: all
 
 collections:
   # ---------------------------------------------------------------- INÍCIO
@@ -22,8 +33,18 @@ collections:
     files:
       - name: home
         label: "Conteúdo da Início"
-        file: "src/data/home.json"
+        file: "{{locale}}/src/data/home.json"
         fields:
+          - label: "Rótulos das secções"
+            name: rotulos
+            widget: object
+            hint: "O texto pequeno que abre cada secção, junto à linha fina e ao símbolo da marca."
+            fields:
+              - { label: "O Que Fazemos", name: oQueFazemos, widget: string, i18n: true }
+              - { label: "Histórico", name: historico, widget: string, i18n: true }
+              - { label: "Perguntas frequentes", name: perguntas, widget: string, i18n: true }
+              - { label: "Contacto", name: contacto, widget: string, i18n: true }
+            i18n: true
           - label: "Hero"
             name: hero
             widget: object
@@ -34,76 +55,99 @@ collections:
             name: quemSomos
             widget: object
             fields:
-              - { label: "Título", name: title, widget: string }
+              - { label: "Título", name: title, widget: string, i18n: true }
               - label: "Dados em destaque"
                 name: meta
                 widget: list
                 summary: "{{fields.value}} {{fields.label}}"
                 hint: "A grelha de dados à esquerda do parágrafo (ex.: 20 anos — de experiência no mercado)."
                 fields:
-                  - { label: "Valor", name: value, widget: string }
-                  - { label: "Descrição", name: label, widget: string }
-              - { label: "Parágrafo", name: paragrafo, widget: text }
-              - { label: "Texto do botão", name: botao, widget: string }
+                  - { label: "Valor", name: value, widget: string, i18n: true }
+                  - { label: "Descrição", name: label, widget: string, i18n: true }
+                i18n: duplicate
+              - { label: "Parágrafo", name: paragrafo, widget: text, i18n: true }
+              - { label: "Texto do botão", name: botao, widget: string, i18n: true }
               - { label: "Imagem", name: imagem, widget: image, required: false, hint: "Horizontal 16:9. Se vazio, mostra o marcador de imagem." }
+              - { label: "Descrição da imagem", name: imagemAlt, widget: string, required: false, hint: "O que a fotografia mostra, numa frase. É lida por leitores de ecrã e pelo Google.", i18n: true }
+            i18n: true
+          - label: "Em números (secção castanha)"
+            name: emNumeros
+            widget: object
+            hint: "Título e carrossel de imagens. Os contadores ao lado editam-se em «O Que Fazemos › Números / destaques»."
+            fields:
+              - { label: "Título", name: title, widget: text, i18n: true }
+              - label: "Imagens"
+                name: imagens
+                widget: object
+                fields:
+                  - label: "Coluna A"
+                    name: colunaA
+                    widget: list
+                    field: { label: "Imagem", name: imagem, widget: image }
+                  - label: "Coluna B"
+                    name: colunaB
+                    widget: list
+                    field: { label: "Imagem", name: imagem, widget: image }
+            i18n: true
           - label: "O Que Fazemos (pilares e números)"
             name: oQueFazemos
             widget: object
             fields:
-              - { label: "Título (pilares)", name: title, widget: string, hint: "Separe as palavras com travessão ( — ): cada uma vira um item numerado. Ex.: Qualidade — Conforto — Sustentabilidade." }
-              - { label: "Texto de introdução", name: lead, widget: text }
+              - { label: "Título (pilares)", name: title, widget: string, hint: "Separe as palavras com travessão ( — ): cada uma vira um item numerado. Ex.: Qualidade — Conforto — Sustentabilidade.", i18n: true }
+              - { label: "Texto de introdução", name: lead, widget: text, i18n: true }
               - label: "Pilares"
                 name: pilares
                 widget: list
                 summary: "{{fields.title}}"
                 fields:
-                  - { label: "Título", name: title, widget: string }
-                  - { label: "Texto", name: texto, widget: text }
-              - { label: "Título (números)", name: statsTitle, widget: string }
-              - { label: "Texto (números)", name: statsLead, widget: text }
+                  - { label: "Título", name: title, widget: string, i18n: true }
+                  - { label: "Texto", name: texto, widget: text, i18n: true }
+                i18n: duplicate
               - label: "Números / destaques"
                 name: stats
                 widget: list
                 summary: "{{fields.label}}"
-                hint: "Cada item é um contador numérico (preencha 'Número') OU uma palavra-destaque (preencha 'Texto'). Não preencha os dois."
+                hint: "Os contadores da secção castanha «Em números». Cada item é um contador numérico (preencha 'Número') OU uma palavra-destaque (preencha 'Texto'). Não preencha os dois."
                 fields:
                   - { label: "Número (contador)", name: target, widget: number, value_type: int, required: false, hint: "Contador animado, ex.: 20. Deixe vazio se usar 'Texto'." }
                   - { label: "Prefixo", name: prefix, widget: string, required: false }
                   - { label: "Sufixo", name: suffix, widget: string, required: false }
-                  - { label: "Texto (palavra-destaque)", name: value, widget: string, required: false, hint: "Alternativa ao número, ex.: Arquitetura. Deixe vazio se usar 'Número'." }
-                  - { label: "Rótulo", name: label, widget: string }
-          - label: "Portfólio (destaques)"
-            name: portfolio
-            widget: object
-            fields:
-              - { label: "Título", name: title, widget: string, hint: "Aparece como marca d'água grande no fundo do slider." }
-              - { label: "Texto do botão", name: botao, widget: string }
+                  - { label: "Texto (palavra-destaque)", name: value, widget: string, required: false, hint: "Alternativa ao número, ex.: Arquitetura. Deixe vazio se usar 'Número'.", i18n: true }
+                  - { label: "Rótulo", name: label, widget: string, i18n: true }
+                i18n: duplicate
+            i18n: true
           - label: "Track Record"
             name: trackRecord
             widget: object
             fields:
-              - { label: "Título", name: title, widget: string }
-              - { label: "Subtítulo", name: lead, widget: string }
-              - { label: "Texto do botão", name: botao, widget: string }
+              - { label: "Título", name: title, widget: string, i18n: true }
+              - { label: "Subtítulo", name: lead, widget: string, i18n: true }
+              - { label: "Texto do botão", name: botao, widget: string, i18n: true }
+            i18n: true
           - label: "Perguntas frequentes"
             name: faq
             widget: object
             fields:
-              - { label: "Título", name: title, widget: string }
-              - { label: "Subtítulo", name: lead, widget: text }
+              - { label: "Título", name: title, widget: string, i18n: true }
+              - { label: "Subtítulo", name: lead, widget: text, i18n: true }
               - label: "Perguntas"
                 name: items
                 widget: list
                 summary: "{{fields.p}}"
                 fields:
-                  - { label: "Pergunta", name: p, widget: string }
-                  - { label: "Resposta", name: r, widget: text }
+                  - { label: "Pergunta", name: p, widget: string, i18n: true }
+                  - { label: "Resposta", name: r, widget: text, i18n: true }
+                i18n: duplicate
+            i18n: true
           - label: "Contacto"
             name: contacto
             widget: object
             fields:
-              - { label: "Título", name: title, widget: string }
-              - { label: "Texto", name: texto, widget: text }
+              - { label: "Título", name: title, widget: string, i18n: true }
+              - { label: "Texto", name: texto, widget: text, i18n: true }
+            i18n: true
+        i18n: true
+    i18n: true
 
   # ------------------------------------------------------- EMPREENDIMENTOS
   # Coleção de PASTA: um ficheiro por projeto em src/content/empreendimentos/.
@@ -135,7 +179,7 @@ collections:
     view_groups:
       - { label: "Fase", field: grupo }
     fields:
-      - { label: "Nome", name: nome, widget: string, hint: "Ao criar, define também o endereço da página (não muda depois)." }
+      - { label: "Nome", name: nome, widget: string, hint: "Ao criar, define também o endereço da página (não muda depois).", i18n: true }
       - label: "Fase"
         name: grupo
         widget: select
@@ -148,11 +192,11 @@ collections:
       - { label: "Ano", name: ano, widget: number, value_type: int, hint: "Ano de conclusão ou de previsão. Ordena as listagens (mais recentes primeiro)." }
       - { label: "Localização", name: localizacao, widget: string, hint: "Ex.: Sta. Iria de Azóia, Loures" }
       - { label: "Concelho", name: concelho, widget: string, required: false }
-      - { label: "Tipologia", name: tipologia, widget: string, hint: "Ex.: T2 e T3" }
-      - { label: "Unidades", name: unidades, widget: string, required: false, hint: "Ex.: 14 apartamentos" }
+      - { label: "Tipologia", name: tipologia, widget: string, hint: "Ex.: T2 e T3", i18n: true }
+      - { label: "Unidades", name: unidades, widget: string, required: false, hint: "Ex.: 14 apartamentos", i18n: true }
       - { label: "Arquiteto", name: arquitecto, widget: string, required: false, hint: "Deixe vazio para a linha «Arquiteto» não aparecer na ficha." }
-      - { label: "Resumo", name: resumo, widget: text, hint: "Texto principal da página do empreendimento." }
-      - { label: "Segundo parágrafo", name: paragrafo, widget: text, required: false, hint: "Opcional. Vazio = o texto-padrão («Como em todos os nossos empreendimentos, o …»)." }
+      - { label: "Resumo", name: resumo, widget: text, hint: "Texto principal da página do empreendimento.", i18n: true }
+      - { label: "Segundo parágrafo", name: paragrafo, widget: text, required: false, hint: "Opcional. Vazio = o texto-padrão («Como em todos os nossos empreendimentos, o …»).", i18n: true }
       - { label: "Imagem principal", name: imagem, widget: image, required: false, hint: "Se vazio, mostra um marcador de imagem." }
       - { label: "A imagem retrata mesmo este empreendimento?", name: imagemReal, widget: boolean, default: false, hint: "Desligado = imagem provisória (mostra o selo «Imagem provisória»)." }
       - label: "Galeria"
@@ -160,15 +204,6 @@ collections:
         widget: list
         required: false
         field: { label: "Imagem", name: imagem, widget: image }
-      - label: "Proximidades"
-        name: proximidades
-        widget: list
-        required: false
-        summary: "{{fields.local}} — {{fields.minutos}} min"
-        hint: "O que há à volta e a quantos minutos (supermercados, escolas, transportes). Aparece em linhas ao lado do mapa, na secção Localização, pela ordem desta lista."
-        fields:
-          - { label: "Local", name: local, widget: string, hint: "Ex.: Estação de Santa Iria" }
-          - { label: "Minutos", name: minutos, widget: number, value_type: int, min: 0 }
       - { label: "Mapa de proximidades", name: mapaProximidades, widget: image, required: false, hint: "Mapa com os pontos de interesse à volta. É o mapa mostrado na secção Localização." }
       - { label: "Mapa de localização", name: mapa, widget: image, required: false, hint: "Usado só quando não há mapa de proximidades. Sem nenhum dos dois, mostra um marcador de mapa." }
       - { label: "Destacar", name: destaque, widget: boolean, default: false, hint: "Aparece primeiro entre os projetos do mesmo ano." }
@@ -198,7 +233,8 @@ collections:
         hint: "Deixe vazio: segue a fase (Em projeto / Em construção / Concluído). Preencha só em exceções, ex.: vendido ainda em construção."
         options: ["Em projeto", "Em construção", "Concluído"]
       - { label: "Situação comercial", name: comercial, widget: string, required: false, hint: "Só afeta a linha «Estado» da ficha: «Vendido» acrescenta «/ Vendido» ao estado da obra. No Histórico é sempre «Vendido». A linha «Comercialização» da ficha é fixa («SF Properties»)." }
-      - { label: "Frase de entrega (exceção)", name: entrega, widget: string, required: false, hint: "Deixe vazio: gera-se do estado e do ano (Previsão 2029 / Em construção · 2029 / Concluído em 2029)." }
+      - { label: "Frase de entrega (exceção)", name: entrega, widget: string, required: false, hint: "Deixe vazio: gera-se do estado e do ano (Previsão 2029 / Em construção · 2029 / Concluído em 2029).", i18n: true }
+    i18n: true
 
   # ---------------------------------------------- PÁGINA DE EMPREENDIMENTO
   - name: empreendimento
@@ -207,7 +243,7 @@ collections:
     files:
       - name: empreendimento
         label: "Textos comuns das fichas"
-        file: "src/data/empreendimento.json"
+        file: "{{locale}}/src/data/empreendimento.json"
         fields:
           - { label: "Nota interna", name: _nota, widget: hidden }
           - label: "Parágrafo institucional"
@@ -215,43 +251,48 @@ collections:
             widget: object
             hint: "{nome} é substituído pelo nome do empreendimento."
             fields:
-              - { label: "Obra concluída", name: concluido, widget: text }
-              - { label: "Em projeto / em construção", name: outro, widget: text }
+              - { label: "Obra concluída", name: concluido, widget: text, i18n: true }
+              - { label: "Em projeto / em construção", name: outro, widget: text, i18n: true }
+            i18n: true
           - label: "Texto do botão"
             name: botao
             widget: object
             fields:
-              - { label: "Em projeto", name: emProjeto, widget: string }
-              - { label: "Em construção", name: emConstrucao, widget: string }
-              - { label: "Concluído", name: concluido, widget: string }
-          - { label: "Título da ficha técnica", name: fichaTitulo, widget: string }
-          - { label: "Título da tabela de tipologias", name: apartamentosTitulo, widget: string }
+              - { label: "Em projeto", name: emProjeto, widget: string, i18n: true }
+              - { label: "Em construção", name: emConstrucao, widget: string, i18n: true }
+              - { label: "Concluído", name: concluido, widget: string, i18n: true }
+            i18n: true
+          - { label: "Título da ficha técnica", name: fichaTitulo, widget: string, i18n: true }
+          - { label: "Título da tabela de tipologias", name: apartamentosTitulo, widget: string, i18n: true }
           - label: "Rótulos da tabela de tipologias"
             name: apartamentos
             widget: object
             hint: "O nome de cada dado, mostrado por cima do valor em todas as linhas. A planta e a disponibilidade não levam rótulo: leem-se sozinhas."
             fields:
-              - { label: "Referência", name: referencia, widget: string }
-              - { label: "Piso", name: piso, widget: string }
-              - { label: "Tipologia", name: tipologia, widget: string }
-              - { label: "Área bruta privativa", name: areaBruta, widget: string }
-              - { label: "Área bruta de construção", name: areaConstrucao, widget: string }
-              - { label: "Estacionamento", name: estacionamento, widget: string }
-              - { label: "Arrecadação", name: arrecadacao, widget: string }
-              - { label: "Preço", name: preco, widget: string }
-              - { label: "Rótulo do ícone de planta (acessibilidade)", name: verPlanta, widget: string }
-              - { label: "Botão «Ver mais»", name: verMais, widget: string, hint: "Aparece por baixo das primeiras 8 frações e mostra as restantes." }
-          - { label: "Título da galeria", name: imagensTitulo, widget: string }
-          - { label: "Legenda do mapa", name: mapaLegenda, widget: string }
-          - { label: "Unidade dos tempos (proximidades)", name: minutos, widget: string, hint: "Texto a seguir ao número em cada linha das proximidades, ex.: min" }
-          - { label: "Título dos relacionados", name: continuarTitulo, widget: string }
+              - { label: "Referência", name: referencia, widget: string, i18n: true }
+              - { label: "Piso", name: piso, widget: string, i18n: true }
+              - { label: "Tipologia", name: tipologia, widget: string, i18n: true }
+              - { label: "Área bruta privativa", name: areaBruta, widget: string, i18n: true }
+              - { label: "Área bruta de construção", name: areaConstrucao, widget: string, i18n: true }
+              - { label: "Estacionamento", name: estacionamento, widget: string, i18n: true }
+              - { label: "Arrecadação", name: arrecadacao, widget: string, i18n: true }
+              - { label: "Preço", name: preco, widget: string, i18n: true }
+              - { label: "Rótulo do ícone de planta (acessibilidade)", name: verPlanta, widget: string, i18n: true }
+              - { label: "Botão «Ver mais»", name: verMais, widget: string, hint: "Aparece por baixo das primeiras 8 frações e mostra as restantes.", i18n: true }
+            i18n: true
+          - { label: "Título da galeria", name: imagensTitulo, widget: string, i18n: true }
+          - { label: "Legenda do mapa", name: mapaLegenda, widget: string, i18n: true }
+          - { label: "Título dos relacionados", name: continuarTitulo, widget: string, i18n: true }
           - label: "Contacto"
             name: contacto
             widget: object
             hint: "{nome} é substituído pelo nome do empreendimento."
             fields:
-              - { label: "Título", name: title, widget: string }
-              - { label: "Texto", name: texto, widget: text }
+              - { label: "Título", name: title, widget: string, i18n: true }
+              - { label: "Texto", name: texto, widget: text, i18n: true }
+            i18n: true
+        i18n: true
+    i18n: true
 
   # ------------------------------------------------------------- PORTFÓLIO
   - name: portfolio
@@ -260,33 +301,39 @@ collections:
     files:
       - name: portfolio
         label: "Conteúdo do Portfólio"
-        file: "src/data/portfolio.json"
+        file: "{{locale}}/src/data/portfolio.json"
         fields:
           - { label: "Nota interna", name: _nota, widget: hidden }
-          - label: "Hero"
+          - label: "Topo da página"
             name: hero
             widget: object
+            hint: "Esta página não tem imagem de topo: o título aparece pequeno, por cima do título principal."
             fields:
-              - { label: "Título", name: title, widget: string }
-              - { label: "Imagem de fundo", name: imagem, widget: image, required: false }
+              - { label: "Rótulo", name: title, widget: string, i18n: true }
+            i18n: true
           - label: "Projetos em desenvolvimento"
             name: emDesenvolvimento
             widget: object
             fields:
-              - { label: "Título", name: title, widget: string }
-              - { label: "Subtítulo", name: lead, widget: string }
+              - { label: "Título", name: title, widget: string, i18n: true }
+              - { label: "Subtítulo", name: lead, widget: string, i18n: true }
+            i18n: true
           - label: "Projetos futuros"
             name: futuros
             widget: object
             fields:
-              - { label: "Título", name: title, widget: string }
-              - { label: "Subtítulo", name: lead, widget: string }
+              - { label: "Título", name: title, widget: string, i18n: true }
+              - { label: "Subtítulo", name: lead, widget: string, i18n: true }
+            i18n: true
           - label: "Contacto"
             name: contacto
             widget: object
             fields:
-              - { label: "Título", name: title, widget: string }
-              - { label: "Texto", name: texto, widget: text }
+              - { label: "Título", name: title, widget: string, i18n: true }
+              - { label: "Texto", name: texto, widget: text, i18n: true }
+            i18n: true
+        i18n: true
+    i18n: true
 
   # ------------------------------------------------------------- SOBRE NÓS
   - name: sobre
@@ -295,61 +342,50 @@ collections:
     files:
       - name: sobre
         label: "Conteúdo do Sobre Nós"
-        file: "src/data/sobre.json"
+        file: "{{locale}}/src/data/sobre.json"
         fields:
           - label: "Hero"
             name: hero
             widget: object
             fields:
-              - { label: "Título", name: title, widget: string }
+              - { label: "Título", name: title, widget: string, i18n: true }
               - { label: "Imagem de fundo", name: imagem, widget: image, required: false }
+            i18n: true
           - label: "Quem Somos"
             name: quemSomos
             widget: object
             fields:
               - { label: "Título", name: title, widget: string }
-              - { label: "Destaque", name: lead, widget: text }
-              - { label: "Parágrafo", name: paragrafo, widget: text }
+              - { label: "Destaque", name: lead, widget: text, i18n: true }
+              - { label: "Parágrafo", name: paragrafo, widget: text, required: false, hint: "Opcional. Aparece por baixo do destaque; vazio, não aparece.", i18n: true }
               - { label: "Imagem", name: imagem, widget: image, required: false, hint: "Vertical 4:5. Se vazio, mostra o marcador de imagem." }
-          - label: "20 anos de solidez (imagens e números)"
-            name: oQueFazemos
-            widget: object
-            hint: "Os números desta secção são os mesmos da Página Início › O Que Fazemos › Números."
-            fields:
-              - { label: "Título", name: title, widget: text }
-              - label: "Imagens"
-                name: imagens
-                widget: object
-                fields:
-                  - label: "Coluna A"
-                    name: colunaA
-                    widget: list
-                    field: { label: "Imagem", name: imagem, widget: image }
-                  - label: "Coluna B"
-                    name: colunaB
-                    widget: list
-                    field: { label: "Imagem", name: imagem, widget: image }
+            i18n: true
           - label: "O que nos move (serviços)"
             name: servicos
             widget: object
             fields:
-              - { label: "Título", name: title, widget: string }
+              - { label: "Título", name: title, widget: string, i18n: true }
               - label: "Serviços"
                 name: items
                 widget: list
                 summary: "{{fields.title}}"
                 fields:
-                  - { label: "Título", name: title, widget: string }
-                  - { label: "Texto", name: texto, widget: text }
+                  - { label: "Título", name: title, widget: string, i18n: true }
+                  - { label: "Texto", name: texto, widget: text, i18n: true }
                   - { label: "Imagem", name: imagem, widget: image, required: false, hint: "Horizontal 5:4." }
-                  - { label: "Texto do botão", name: botao, widget: string, required: false, hint: "O botão só aparece com texto E destino preenchidos." }
+                  - { label: "Texto do botão", name: botao, widget: string, required: false, hint: "O botão só aparece com texto E destino preenchidos.", i18n: true }
                   - { label: "Destino do botão", name: link, widget: string, required: false, hint: "Página do site (ex.: /portfolio, /contactos) ou endereço completo." }
+                i18n: duplicate
+            i18n: true
           - label: "Contacto"
             name: contacto
             widget: object
             fields:
-              - { label: "Título", name: title, widget: string }
-              - { label: "Texto", name: texto, widget: text }
+              - { label: "Título", name: title, widget: string, i18n: true }
+              - { label: "Texto", name: texto, widget: text, i18n: true }
+            i18n: true
+        i18n: true
+    i18n: true
 
   # ------------------------------------------------------------- HISTÓRICO
   - name: historico
@@ -358,27 +394,32 @@ collections:
     files:
       - name: historico
         label: "Conteúdo do Histórico"
-        file: "src/data/historico.json"
+        file: "{{locale}}/src/data/historico.json"
         fields:
           - { label: "Nota interna", name: _nota, widget: hidden }
-          - label: "Hero"
+          - label: "Topo da página"
             name: hero
             widget: object
+            hint: "Esta página não tem imagem de topo: o título aparece pequeno, por cima do título principal."
             fields:
-              - { label: "Título", name: title, widget: string }
-              - { label: "Imagem de fundo", name: imagem, widget: image, required: false }
+              - { label: "Rótulo", name: title, widget: string, i18n: true }
+            i18n: true
           - label: "Cabeçalho da secção (concluídos)"
             name: concluidos
             widget: object
             fields:
-              - { label: "Título", name: title, widget: string }
-              - { label: "Subtítulo", name: lead, widget: string }
+              - { label: "Título", name: title, widget: string, i18n: true }
+              - { label: "Subtítulo", name: lead, widget: string, i18n: true }
+            i18n: true
           - label: "Contacto"
             name: contacto
             widget: object
             fields:
-              - { label: "Título", name: title, widget: string }
-              - { label: "Texto", name: texto, widget: text }
+              - { label: "Título", name: title, widget: string, i18n: true }
+              - { label: "Texto", name: texto, widget: text, i18n: true }
+            i18n: true
+        i18n: true
+    i18n: true
 
   # ---------------------------------------------------------------- EQUIPA
   - name: equipa
@@ -387,91 +428,129 @@ collections:
     files:
       - name: equipa
         label: "Conteúdo da Equipa"
-        file: "src/data/equipa.json"
+        file: "{{locale}}/src/data/equipa.json"
         fields:
           - label: "Hero"
             name: hero
             widget: object
             fields:
-              - { label: "Título", name: title, widget: string }
+              - { label: "Título", name: title, widget: string, i18n: true }
               - { label: "Imagem de fundo", name: imagem, widget: image, required: false }
+            i18n: true
           - label: "Equipa (por área)"
             name: equipa
             widget: object
             fields:
-              - { label: "Título", name: title, widget: string }
+              - { label: "Título", name: title, widget: string, i18n: true }
               - label: "Áreas"
                 name: grupos
                 widget: list
                 summary: "{{fields.area}}"
                 hint: "Cada área é um bloco do organograma, com as pessoas que a compõem."
                 fields:
-                  - { label: "Área", name: area, widget: string, hint: "Ex.: Engenharia e Obra" }
+                  - { label: "Área", name: area, widget: string, hint: "Ex.: Engenharia e Obra", i18n: true }
                   - label: "Membros"
                     name: members
                     widget: list
                     summary: "{{fields.name}} — {{fields.role}}"
                     fields:
                       - { label: "Nome", name: name, widget: string }
-                      - { label: "Função", name: role, widget: string }
+                      - { label: "Função", name: role, widget: string, i18n: true }
+                    i18n: duplicate
+                i18n: duplicate
+            i18n: true
           - label: "Contacto"
             name: contacto
             widget: object
             fields:
-              - { label: "Título", name: title, widget: string }
-              - { label: "Texto", name: texto, widget: text }
+              - { label: "Título", name: title, widget: string, i18n: true }
+              - { label: "Texto", name: texto, widget: text, i18n: true }
+            i18n: true
+        i18n: true
+    i18n: true
 
   # ------------------------------------------------------------- CONTACTOS
   - name: contactos
     label: "Página Contactos"
+    description: "O e-mail, os telefones e a morada mostrados nesta página vêm de Geral (rodapé)."
     delete: false
     files:
       - name: contactos
         label: "Conteúdo dos Contactos"
-        file: "src/data/contactos.json"
+        file: "{{locale}}/src/data/contactos.json"
         fields:
-          - label: "Hero"
+          - label: "Topo da página"
             name: hero
             widget: object
+            hint: "Esta página não tem imagem de topo: o título aparece pequeno, por cima do título principal."
             fields:
-              - { label: "Título", name: title, widget: string }
-              - { label: "Imagem de fundo", name: imagem, widget: image, required: false }
+              - { label: "Rótulo", name: title, widget: string, i18n: true }
+            i18n: true
           - label: "Contacto"
             name: contacto
             widget: object
             fields:
-              - { label: "Título", name: title, widget: string }
-              - { label: "Texto", name: texto, widget: text }
-              - { label: "Frase ao lado da tabela", name: intro, widget: string, hint: "Encabeça a tabela de e-mail e telefones, no fim da secção." }
-              - { label: "E-mail", name: email, widget: string }
-              - label: "Telefones"
-                name: telefones
-                widget: list
-                summary: "{{fields.label}} — {{fields.numero}}"
-                fields:
-                  - { label: "Descrição", name: label, widget: string, hint: "Ex.: Departamento Comercial" }
-                  - { label: "Número", name: numero, widget: string, hint: "Ex.: 910 043 904" }
+              - { label: "Título", name: title, widget: string, i18n: true }
+              - { label: "Texto", name: texto, widget: text, i18n: true }
+            i18n: true
           - label: "Onde Estamos"
             name: onde
             widget: object
             fields:
-              - { label: "Título", name: title, widget: string }
-              - { label: "Título do mapa (leitores de ecrã)", name: mapaLabel, widget: string, hint: "A morada mostrada ao lado do mapa é a do Rodapé (Geral > Rodapé)." }
+              - { label: "Título", name: title, widget: string, i18n: true }
+              - { label: "Título do mapa (leitores de ecrã)", name: mapaLabel, widget: string, hint: "A morada mostrada ao lado do mapa é a do Rodapé (Geral > Rodapé).", i18n: true }
+            i18n: true
+        i18n: true
+    i18n: true
 
   # ------------------------------------------------- GERAL (header/footer)
   - name: site
-    label: "Geral (rodapé)"
+    label: "Geral (menu, rodapé e formulário)"
     delete: false
     files:
       - name: site
-        label: "Rodapé e redes sociais"
-        file: "src/data/site.json"
+        label: "Menu, rodapé, formulário e redes sociais"
+        file: "{{locale}}/src/data/site.json"
         fields:
+          - label: "Menu do topo"
+            name: menu
+            widget: object
+            hint: "Os nomes das ligações do menu. Os destinos são fixos (são as páginas do site), exceto o da SF Properties."
+            fields:
+              - { label: "Sobre Nós", name: sobreNos, widget: string, i18n: true }
+              - { label: "Portfólio", name: portfolio, widget: string, i18n: true }
+              - { label: "Histórico", name: historico, widget: string, i18n: true }
+              - { label: "SF Properties", name: sfProperties, widget: string }
+              - { label: "Endereço do site da SF Properties", name: sfPropertiesUrl, widget: string, hint: "Endereço completo (https://…). Usado no menu e no logótipo do rodapé." }
+              - { label: "Equipa", name: equipa, widget: string, i18n: true }
+              - { label: "Contactos", name: contactos, widget: string, i18n: true }
+            i18n: true
+          - label: "Formulário de contacto"
+            name: formulario
+            widget: object
+            hint: "Os textos do formulário que fecha as páginas. «Exemplo» é o texto cinzento dentro do campo vazio."
+            fields:
+              - { label: "Nome", name: nome, widget: string, i18n: true }
+              - { label: "Nome — exemplo", name: nomePlaceholder, widget: string, i18n: true }
+              - { label: "Email", name: email, widget: string, i18n: true }
+              - { label: "Email — exemplo", name: emailPlaceholder, widget: string, i18n: true }
+              - { label: "Telefone", name: telefone, widget: string, i18n: true }
+              - { label: "Telefone — exemplo", name: telefonePlaceholder, widget: string }
+              - { label: "Assunto", name: assunto, widget: string, i18n: true }
+              - { label: "Assunto — primeira opção (por escolher)", name: assuntoPlaceholder, widget: string, i18n: true }
+              - { label: "Assunto — opção 1", name: assuntoEmpreendimentos, widget: string, i18n: true }
+              - { label: "Assunto — opção 2", name: assuntoInvestimento, widget: string, i18n: true }
+              - { label: "Assunto — opção 3", name: assuntoOutro, widget: string, i18n: true }
+              - { label: "Mensagem", name: mensagem, widget: string, i18n: true }
+              - { label: "Mensagem — exemplo", name: mensagemPlaceholder, widget: string, i18n: true }
+              - { label: "Autorização (antes da ligação à Política de Privacidade)", name: consent, widget: text, i18n: true }
+              - { label: "Botão de envio", name: submit, widget: string, i18n: true }
+            i18n: true
           - label: "Rodapé"
             name: footer
             widget: object
             fields:
-              - { label: "Texto", name: blurb, widget: text }
+              - { label: "Texto", name: blurb, widget: text, i18n: true }
               - { label: "Morada", name: morada, widget: text }
               - { label: "E-mail", name: email, widget: string }
               - label: "Telefones"
@@ -479,10 +558,23 @@ collections:
                 widget: list
                 summary: "{{fields.label}} — {{fields.numero}}"
                 fields:
-                  - { label: "Descrição", name: label, widget: string, hint: "Ex.: Departamento Comercial" }
+                  - { label: "Descrição", name: label, widget: string, hint: "Ex.: Departamento Comercial", i18n: true }
                   - { label: "Número", name: numero, widget: string, hint: "Ex.: 910 043 904" }
-              - { label: "Copyright", name: copyright, widget: string }
-              - { label: "Assinatura", name: assinatura, widget: string }
+                i18n: duplicate
+              - { label: "Copyright", name: copyright, widget: string, i18n: true }
+              - { label: "Assinatura", name: assinatura, widget: string, i18n: true }
+              - label: "Ligações do fundo"
+                name: links
+                widget: object
+                hint: "A linha de ligações por baixo das colunas do rodapé. Os destinos são fixos."
+                fields:
+                  - { label: "Blog", name: blog, widget: string, i18n: true }
+                  - { label: "Empreendimentos (Portfólio)", name: empreendimentos, widget: string, i18n: true }
+                  - { label: "Obras concluídas (Histórico)", name: obrasConcluidas, widget: string, i18n: true }
+                  - { label: "Equipa", name: equipa, widget: string, i18n: true }
+                  - { label: "Contactos", name: contactos, widget: string, i18n: true }
+                i18n: true
+            i18n: true
           - label: "Redes sociais"
             name: redes
             widget: object
@@ -491,6 +583,31 @@ collections:
               - { label: "Instagram", name: instagram, widget: string, required: false }
               - { label: "Facebook", name: facebook, widget: string, required: false }
               - { label: "LinkedIn", name: linkedin, widget: string, required: false }
+        i18n: true
+    i18n: true
+
+  # ------------------------------------------------------------------ 404
+  - name: erro404
+    label: "Página não encontrada (404)"
+    delete: false
+    files:
+      - name: erro404
+        label: "Textos da página 404"
+        file: "{{locale}}/src/data/erro404.json"
+        fields:
+          - { label: "Título", name: title, widget: string, i18n: true }
+          - { label: "Texto", name: lead, widget: text, i18n: true }
+          - label: "Ligações sugeridas"
+            name: destinos
+            widget: list
+            summary: "{{fields.titulo}}"
+            fields:
+              - { label: "Título", name: titulo, widget: string, i18n: true }
+              - { label: "Texto", name: texto, widget: string, i18n: true }
+              - { label: "Destino", name: link, widget: string, hint: "Página do site, ex.: /portfolio/" }
+            i18n: duplicate
+        i18n: true
+    i18n: true
 
   # ------------------------------------------------------ BLOG (textos fixos)
   - name: blog-pagina
@@ -506,6 +623,7 @@ collections:
             name: listagem
             widget: object
             fields:
+              - { label: "Rótulo do topo", name: rotulo, widget: string, hint: "O texto pequeno por cima do título." }
               - { label: "Título", name: title, widget: string }
               - { label: "Subtítulo", name: lead, widget: text }
               - { label: "Texto do link de cada artigo", name: botao, widget: string }
@@ -604,7 +722,7 @@ collections:
     files:
       - name: cookies
         label: "Categorias e inventário"
-        file: "src/data/cookies.json"
+        file: "{{locale}}/src/data/cookies.json"
         fields:
           - { label: "Nota interna", name: _leia, widget: hidden }
           - label: "Versão do consentimento"
@@ -628,9 +746,10 @@ collections:
             hint: "As categorias que aparecem no painel de definições. Acrescentar ou remover categorias exige alteração no código — aqui edite sobretudo os nomes e as descrições."
             fields:
               - { label: "Identificador", name: id, widget: string, hint: "AVISO: é este texto que liga a categoria aos scripts (data-ams-consent). Mudá-lo parte essa ligação em silêncio — o script deixa de arrancar, sem erro nenhum. Não mexer." }
-              - { label: "Nome visível", name: nome, widget: string }
+              - { label: "Nome visível", name: nome, widget: string, i18n: true }
               - { label: "Sempre ativa", name: obrigatoria, widget: boolean, default: false, hint: "Só para o que é estritamente necessário ao funcionamento do site. Marcar isto numa categoria que não seja isenta por lei retira ao visitante uma escolha que ele tem direito a fazer." }
-              - { label: "Descrição", name: descricao, widget: text, hint: "Em linguagem simples, o que esta categoria faz e o que acontece se for recusada. É este texto que o visitante lê no painel." }
+              - { label: "Descrição", name: descricao, widget: text, hint: "Em linguagem simples, o que esta categoria faz e o que acontece se for recusada. É este texto que o visitante lê no painel.", i18n: true }
+            i18n: duplicate
           - label: "Inventário"
             name: inventario
             widget: list
@@ -647,6 +766,8 @@ collections:
               - { label: "Fornecedor", name: fornecedor, widget: string, hint: "Quem o coloca. Primeira parte (o próprio site) ou o nome da empresa terceira." }
               - { label: "Duração", name: duracao, widget: string, hint: "Ex.: 6 meses, Fecha com o separador, Até ser apagado pelo visitante." }
               - { label: "Finalidade", name: finalidade, widget: text, hint: "Para que serve, em linguagem que o visitante perceba. 'Análise' não chega — diga o que é medido." }
+        i18n: true
+    i18n: true
 
   # ------------------------------------------------------------------ BLOG
   # Coleção de PASTA (e não de ficheiros fixos como as restantes): cada artigo

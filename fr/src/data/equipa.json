@@ -1,0 +1,94 @@
+{
+  "hero": {
+    "title": "Équipe"
+  },
+  "equipa": {
+    "title": "Qui construit, chaque jour",
+    "grupos": [
+      {
+        "area": "Coordination et Gestion",
+        "members": [
+          {
+            "role": "CEO"
+          },
+          {
+            "role": "Gestion, marketing et service commercial"
+          },
+          {
+            "role": "Ingénieur civil · Coordinateur de production"
+          },
+          {
+            "role": "Marketing"
+          },
+          {
+            "role": "Assistante administrative"
+          }
+        ]
+      },
+      {
+        "area": "Architecture et Ingénierie",
+        "members": [
+          {
+            "role": "Ingénieur électrotechnicien · Direction des lots techniques et chiffrage"
+          },
+          {
+            "role": "Ingénieur civil · Direction de chantier"
+          },
+          {
+            "role": "Ingénieure civile · Direction de chantier"
+          },
+          {
+            "role": "Architecte · Préparation et ressources humaines"
+          },
+          {
+            "role": "Architecte · Préparation et adjointe à la direction de chantier"
+          }
+        ]
+      },
+      {
+        "area": "Chefs de chantier",
+        "members": [
+          {
+            "role": "Chef de chantier général"
+          },
+          {
+            "role": "Chef de chantier général"
+          },
+          {
+            "role": "Chef de chantier général"
+          },
+          {
+            "role": "Chef d'équipe coffrage"
+          },
+          {
+            "role": "Chef d'équipe ferraillage"
+          },
+          {
+            "role": "Chef d'équipe électricité"
+          }
+        ]
+      },
+      {
+        "area": "Équipe commerciale",
+        "members": [
+          {
+            "role": "Direction commerciale"
+          },
+          {
+            "role": "Agente commerciale"
+          },
+          {
+            "role": "Agente commerciale"
+          },
+          {
+            "role": "Agente commerciale"
+          }
+        ]
+      }
+    ]
+  },
+  "contacto": {
+    "title": "Intéressé par l'un de nos projets ?",
+    "texto": "Derrière chaque projet, il y a l'équipe que vous venez de découvrir. Parlez-nous du projet que vous recherchez ou de toute autre question — nous répondons à chaque demande dans les plus brefs délais."
+  }
+}

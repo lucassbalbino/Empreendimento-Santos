@@ -1,4 +1,10 @@
 {
+  "rotulos": {
+    "oQueFazemos": "O Que Fazemos",
+    "historico": "O Nosso Histórico",
+    "perguntas": "Perguntas Frequentes",
+    "contacto": "Fala Connosco"
+  },
   "hero": {
     "title": "Empreendimentos Santos",
     "imagem": "/images/home-hero.webp"
@@ -12,7 +18,22 @@
     ],
     "paragrafo": "Construímos para durar. Soluções sustentáveis, materiais de confiança e um controlo rigoroso de qualidade em cada fase da obra, para que o resultado final seja tão sólido quanto os 20 anos de história que o sustentam.",
     "botao": "Sobre nós",
-    "imagem": "/images/home-quem-somos.webp"
+    "imagem": "/images/home-quem-somos.webp",
+    "imagemAlt": "Cozinha de um apartamento da Empreendimentos Santos"
+  },
+  "emNumeros": {
+    "title": "20 anos de solidez",
+    "imagens": {
+      "colunaA": [
+        "/images/empreendimentos/valflores-terraces.webp",
+        "/images/empreendimentos/valflores-terraces-aerea.webp",
+        "/images/empreendimentos/interior-1.webp"
+      ],
+      "colunaB": [
+        "/images/empreendimentos/clt-tojal.webp",
+        "/images/empreendimentos/interior-2.webp"
+      ]
+    }
   },
   "oQueFazemos": {
     "title": "Qualidade — Conforto — Sustentabilidade — Inovação",
@@ -35,8 +56,6 @@
         "texto": "Exploramos novos segmentos e soluções construtivas, antecipando tendências de mercado para dar forma ao próximo passo de cada empreendimento."
       }
     ],
-    "statsTitle": "Em números",
-    "statsLead": "Duas décadas de experiência traduzidas em resultado. Cada projeto executado, cada metro quadrado construído e cada milhão investido reflete o mesmo compromisso da Empreendimentos Santos com a qualidade e a sustentabilidade.",
     "stats": [
       {
         "target": 14,
@@ -63,10 +82,6 @@
         "label": "milhões investidos"
       }
     ]
-  },
-  "portfolio": {
-    "title": "Empreendimentos em destaque",
-    "botao": "Ver portfólio"
   },
   "trackRecord": {
     "title": "O Nosso Histórico",

@@ -1,0 +1,102 @@
+{
+  "rotulos": {
+    "oQueFazemos": "Ce Que Nous Faisons",
+    "historico": "Notre Historique",
+    "perguntas": "Questions Fréquentes",
+    "contacto": "Parlez-nous"
+  },
+  "quemSomos": {
+    "title": "Construire l'avenir avec qualité et durabilité",
+    "meta": [
+      {
+        "value": "20 ans",
+        "label": "d'expérience sur le marché"
+      },
+      {
+        "label": "Direction générale",
+        "value": "António M Santos"
+      },
+      {
+        "value": "5 domaines",
+        "label": "architecture, ingénierie, décoration, construction et gestion immobilière"
+      }
+    ],
+    "paragrafo": "Nous construisons pour durer. Des solutions durables, des matériaux fiables et un contrôle de qualité rigoureux à chaque étape du chantier, pour que le résultat final soit aussi solide que les 20 ans d'histoire qui le portent.",
+    "botao": "À propos de nous",
+    "imagemAlt": "Cuisine d'un appartement Empreendimentos Santos"
+  },
+  "emNumeros": {
+    "title": "20 ans de solidité"
+  },
+  "oQueFazemos": {
+    "title": "Qualité — Confort — Durabilité — Innovation",
+    "lead": "De l'étude du terrain à la remise des clés, Empreendimentos Santos conçoit, construit et accompagne chaque projet avec la même exigence — pour que qualité, confort, durabilité et innovation cessent d'être des promesses et deviennent des critères vérifiables à chaque mètre carré.",
+    "pilares": [
+      {
+        "title": "Qualité",
+        "texto": "Chaque projet est suivi depuis la conception jusqu'à l'achèvement des travaux, avec un contrôle rigoureux des matériaux et des finitions à toutes les étapes."
+      },
+      {
+        "title": "Confort",
+        "texto": "Des espaces pensés pour le quotidien de leurs habitants, avec une architecture fonctionnelle qui privilégie la lumière, la circulation et le bien-être."
+      },
+      {
+        "title": "Durabilité",
+        "texto": "Des solutions énergétiquement efficaces et des matériaux durables, qui réduisent l'impact environnemental et les coûts d'entretien à long terme."
+      },
+      {
+        "title": "Innovation",
+        "texto": "Nous explorons de nouveaux segments de marché et solutions constructives, en anticipant les tendances pour donner forme à la prochaine étape de chaque projet."
+      }
+    ],
+    "stats": [
+      {
+        "label": "projets"
+      },
+      {
+        "label": "unités résidentielles et non résidentielles"
+      },
+      {
+        "label": "m² construits"
+      },
+      {
+        "label": "millions investis"
+      }
+    ]
+  },
+  "trackRecord": {
+    "title": "Notre Historique",
+    "lead": "Un aperçu des projets déjà achevés et livrés. Cliquez pour voir chacun d'eux.",
+    "botao": "Voir l'historique"
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "lead": "Quelques réponses pour mieux comprendre une entreprise de promotion immobilière — et ce qui distingue Empreendimentos Santos.",
+    "items": [
+      {
+        "p": "Que fait une entreprise de promotion immobilière ?",
+        "r": "Elle accompagne tout le processus de création d'un bien — de l'étude du terrain et du projet architectural à la construction, au contrôle qualité et au respect des délais, et à la livraison au client. Chez Empreendimentos Santos, ce suivi est assuré par la même équipe du début à la fin, ce qui réduit l'écart entre ce qui est conçu et ce qui est construit."
+      },
+      {
+        "p": "Qu'est-ce qui distingue Empreendimentos Santos des autres promoteurs ?",
+        "r": "20 ans sur le marché, une équipe interne d'architecture, d'ingénierie, de décoration et de gestion immobilière, et un contrôle qualité qui suit chaque étape du chantier — pas seulement la livraison finale. Cette continuité garantit les mêmes critères de qualité, de confort et de durabilité sur chaque projet."
+      },
+      {
+        "p": "Comment la qualité est-elle garantie sur chaque projet ?",
+        "r": "Chaque projet est suivi de la conception jusqu'à l'achèvement du chantier, avec un contrôle rigoureux des matériaux et des finitions à chaque étape — la même exigence qui soutient les 20 ans d'histoire de l'entreprise."
+      },
+      {
+        "p": "Comment la durabilité s'intègre-t-elle aux projets ?",
+        "r": "Nous privilégions des solutions économes en énergie et des matériaux durables, qui réduisent l'impact environnemental et les coûts d'entretien à long terme — sans renoncer au confort ni à l'architecture moderne qui définit chaque projet."
+      },
+      {
+        "p": "Comment se déroule la commercialisation des biens ?",
+        "r": "La commercialisation de nos biens est assurée par SF Properties, l'agence immobilière qui fait partie de la structure de notre entreprise. Grâce à une équipe commerciale spécialisée, nous garantissons un accompagnement proche et personnalisé, du premier contact jusqu'à la conclusion de l'achat, offrant à nos clients une expérience simple, transparente et sécurisée."
+      }
+    ]
+  },
+  "contacto": {
+    "title": "Intéressé par l'un de nos projets ?",
+    "texto": "Vous souhaitez en savoir plus sur l'un de nos projets, organiser une visite ou parler d'une opportunité d'investissement ? Laissez-nous vos coordonnées et notre équipe vous recontactera dans les plus brefs délais."
+  }
+}

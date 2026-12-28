@@ -24,8 +24,9 @@ export const FASES = {
   concluido: { estado: 'Concluído', comercial: 'Vendido', clicavel: true, listagem: { nome: 'Histórico', caminho: '/historico' } },
 };
 
-/** Frase de entrega por omissão, a partir do estado da obra e do ano. */
-const ENTREGA = {
+/** Frase de entrega por omissão, a partir do estado da obra e do ano.
+ *  As traduções estão em src/i18n/{en,fr}.json > _entrega. */
+export const ENTREGA = {
   'Em projeto': (ano) => `Previsão ${ano}`,
   'Em construção': (ano) => `Em construção · ${ano}`,
   'Concluído': (ano) => `Concluído em ${ano}`,
@@ -44,15 +45,20 @@ function estadoFicha(estado, comercial) {
  * tinha). "Arquiteto" é a única opcional: só aparece quando preenchida.
  * "Comercialização" é fixa — a Empreendimentos Santos comercializa sempre através da
  * SF Properties.
+ *
+ * `chave` é o endereço da tradução de cada linha (empreendimentos.<slug>.factos.<chave>
+ * nos i18n/*.json). Não pode ser a posição: com Unidades e Arquiteto opcionais,
+ * preencher ou apagar um deles no CMS deslocava as linhas seguintes e o EN/FR
+ * passava a mostrar o valor de uma linha no rótulo de outra.
  */
 function fichaTecnica({ localizacao, tipologia, unidades, arquitecto }, estado, comercial) {
   return [
-    { rotulo: 'Localização', valor: localizacao },
-    { rotulo: 'Tipologia', valor: tipologia },
-    ...(unidades ? [{ rotulo: 'Unidades', valor: unidades }] : []),
-    { rotulo: 'Estado', valor: estadoFicha(estado, comercial) },
-    ...(arquitecto ? [{ rotulo: 'Arquiteto', valor: arquitecto }] : []),
-    { rotulo: 'Comercialização', valor: 'SF Properties' },
+    { chave: 'localizacao', rotulo: 'Localização', valor: localizacao },
+    { chave: 'tipologia', rotulo: 'Tipologia', valor: tipologia },
+    ...(unidades ? [{ chave: 'unidades', rotulo: 'Unidades', valor: unidades }] : []),
+    { chave: 'estado', rotulo: 'Estado', valor: estadoFicha(estado, comercial) },
+    ...(arquitecto ? [{ chave: 'arquitecto', rotulo: 'Arquiteto', valor: arquitecto }] : []),
+    { chave: 'comercializacao', rotulo: 'Comercialização', valor: 'SF Properties' },
   ];
 }
 

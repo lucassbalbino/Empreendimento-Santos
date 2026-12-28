@@ -1,29 +1,38 @@
 ---
 import TitleSplit from './TitleSplit.astro';
+import site from '../data/site.json';
 /* `tag` existe para as paginas que abrem direto no formulario (sem hero, logo
    sem h1 proprio): ali o titulo do contacto E o h1 da pagina. Por omissao h2,
-   que e o caso de todas as outras, onde o formulario fecha a pagina. */
-const { title, texto, titleI18n, titleI18nTpl, textoI18n, tag = 'h2' } = Astro.props;
+   que e o caso de todas as outras, onde o formulario fecha a pagina.
+
+   Os rótulos, os exemplos e as opções de assunto vêm de site.json > formulario
+   (editável no CMS, em Geral); as traduções, de common.contactForm.* nos i18n.
+   Cada <label> aponta para o seu campo pelo id (há um só formulário por página),
+   e cada campo tem `name` — é o que um serviço de envio vai ler.
+   `titleTplPt`: o título-modelo em português, com {nome} por preencher, para
+   o main.js encontrar a tradução feita no painel. */
+const { title, texto, titleI18n, titleI18nTpl, titleTplPt, textoI18n, tag = 'h2' } = Astro.props;
+const f = site.formulario;
 ---
 <div class="contact">
   <div>
-    <TitleSplit text={title} tag={tag} data-i18n={titleI18n} data-i18n-tpl={titleI18nTpl} data-i18n-split="1" />
+    <TitleSplit text={title} tag={tag} data-i18n={titleI18n} data-i18n-tpl={titleI18nTpl} data-i18n-tpl-pt={titleTplPt} data-i18n-split="1" />
     <p class="muted" style="margin-top:1rem;max-width:40ch" data-i18n={textoI18n}>{texto}</p>
   </div>
   <form class="contact__form" onsubmit="return false">
-    <div class="field"><label data-i18n="common.contactForm.nome">Nome</label><input type="text" placeholder="O seu nome" data-i18n="common.contactForm.nomePlaceholder" data-i18n-attr="placeholder"></div>
-    <div class="field"><label data-i18n="common.contactForm.email">Email</label><input type="email" placeholder="o.seu.email@exemplo.pt" data-i18n="common.contactForm.emailPlaceholder" data-i18n-attr="placeholder"></div>
-    <div class="field"><label data-i18n="common.contactForm.telefone">Telefone</label><input type="tel" autocomplete="tel" placeholder="+351 912 345 678" data-i18n="common.contactForm.telefonePlaceholder" data-i18n-attr="placeholder"></div>
-    <div class="field"><label data-i18n="common.contactForm.assunto">Assunto</label>
-      <select>
-        <option data-i18n="common.contactForm.assuntoPlaceholder">Selecione — Assunto</option>
-        <option data-i18n="common.contactForm.assuntoEmpreendimentos">Empreendimentos</option>
-        <option data-i18n="common.contactForm.assuntoInvestimento">Investimento</option>
-        <option data-i18n="common.contactForm.assuntoOutro">Outro assunto</option>
+    <div class="field"><label for="cf-nome" data-i18n="common.contactForm.nome">{f.nome}</label><input id="cf-nome" name="nome" type="text" autocomplete="name" placeholder={f.nomePlaceholder} data-i18n="common.contactForm.nomePlaceholder" data-i18n-attr="placeholder"></div>
+    <div class="field"><label for="cf-email" data-i18n="common.contactForm.email">{f.email}</label><input id="cf-email" name="email" type="email" autocomplete="email" placeholder={f.emailPlaceholder} data-i18n="common.contactForm.emailPlaceholder" data-i18n-attr="placeholder"></div>
+    <div class="field"><label for="cf-telefone" data-i18n="common.contactForm.telefone">{f.telefone}</label><input id="cf-telefone" name="telefone" type="tel" autocomplete="tel" placeholder={f.telefonePlaceholder} data-i18n="common.contactForm.telefonePlaceholder" data-i18n-attr="placeholder"></div>
+    <div class="field"><label for="cf-assunto" data-i18n="common.contactForm.assunto">{f.assunto}</label>
+      <select id="cf-assunto" name="assunto">
+        <option value="" data-i18n="common.contactForm.assuntoPlaceholder">{f.assuntoPlaceholder}</option>
+        <option data-i18n="common.contactForm.assuntoEmpreendimentos">{f.assuntoEmpreendimentos}</option>
+        <option data-i18n="common.contactForm.assuntoInvestimento">{f.assuntoInvestimento}</option>
+        <option data-i18n="common.contactForm.assuntoOutro">{f.assuntoOutro}</option>
       </select>
     </div>
-    <div class="field"><label data-i18n="common.contactForm.mensagem">Mensagem</label><textarea placeholder="Escreva aqui a sua mensagem…" data-i18n="common.contactForm.mensagemPlaceholder" data-i18n-attr="placeholder"></textarea></div>
-    <label class="check"><input type="checkbox"> <span data-i18n="common.contactForm.consent">Autorizo o tratamento dos meus dados para efeitos de contacto, nos termos da</span> <a href="/politica-de-privacidade/" data-i18n="common.cookies.verPrivacidade">Política de Privacidade</a>.</label>
-    <button class="btn" type="submit" data-i18n="common.contactForm.submit">Enviar mensagem</button>
+    <div class="field"><label for="cf-mensagem" data-i18n="common.contactForm.mensagem">{f.mensagem}</label><textarea id="cf-mensagem" name="mensagem" placeholder={f.mensagemPlaceholder} data-i18n="common.contactForm.mensagemPlaceholder" data-i18n-attr="placeholder"></textarea></div>
+    <label class="check"><input type="checkbox" name="consentimento"> <span data-i18n="common.contactForm.consent">{f.consent}</span> <a href="/politica-de-privacidade/" data-i18n="common.cookies.verPrivacidade">Política de Privacidade</a>.</label>
+    <button class="btn" type="submit" data-i18n="common.contactForm.submit">{f.submit}</button>
   </form>
 </div>
