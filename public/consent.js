@@ -154,8 +154,10 @@
   function revogar() {
     apagarCookie(COOKIE);
 
-    // Cookies de terceiros a limpar. Hoje o único serviço não essencial é o
-    // Cloudflare Web Analytics, que não escreve cookies — daí a lista vazia. Os
+    // Cookies de terceiros a limpar. Os _ga do Google Analytics são apagados
+    // pelo próprio /ga.js, que ouve o anunciar(null) abaixo (precisa do atributo
+    // domain certo, que só ele conhece). O Cloudflare Web Analytics não escreve
+    // cookies. Os
     // _cf* que possam existir vêm da própria Cloudflare no nosso domínio e são
     // apagáveis por JS; os de terceiros a sério (domínios que não o nosso) só
     // se apagam do lado deles, por isso, quando houver algum, a linha certa é
@@ -208,6 +210,27 @@
 
       molde.setAttribute('data-ams-ativado', '1');
       (molde.parentNode || document.body).insertBefore(real, molde.nextSibling);
+    }
+    activarIframes();
+  }
+
+  // Iframes de terceiros (mapas, vídeos): nascem SEM src, com o endereço em
+  // data-src. Ao contrário de um script, um iframe pode ser desligado: se a
+  // categoria deixar de estar consentida, o src sai e o conteúdo externo
+  // desaparece da página na hora. O CSS esconde o iframe e mostra o aviso ao
+  // lado enquanto não houver data-ams-ativado (ver .mapa no styles.css).
+  function activarIframes() {
+    var quadros = document.querySelectorAll('iframe[data-ams-consent][data-src]');
+    for (var i = 0; i < quadros.length; i++) {
+      var q = quadros[i];
+      var pode = has(q.getAttribute('data-ams-consent'));
+      if (pode && !q.getAttribute('data-ams-ativado')) {
+        q.setAttribute('src', q.getAttribute('data-src'));
+        q.setAttribute('data-ams-ativado', '1');
+      } else if (!pode && q.getAttribute('data-ams-ativado')) {
+        q.removeAttribute('src');
+        q.removeAttribute('data-ams-ativado');
+      }
     }
   }
 

@@ -10,7 +10,14 @@ import site from '../data/site.json';
    Cada <label> aponta para o seu campo pelo id (há um só formulário por página),
    e cada campo tem `name` — é o que um serviço de envio vai ler.
    `titleTplPt`: o título-modelo em português, com {nome} por preencher, para
-   o main.js encontrar a tradução feita no painel. */
+   o main.js encontrar a tradução feita no painel.
+
+   Envio: POST para /contacto.php (public/contacto.php, corre na Hostinger).
+   O main.js (bindContactForm) interceta o envio, manda-o por fetch e mostra
+   em .contact__status a mensagem de sucesso ou de erro (data-msg-ok/-erro,
+   vindas de site.json > formulario). Sem JavaScript o formulário envia na
+   mesma e o PHP responde com uma página curta. O campo «website» é uma
+   armadilha para robôs, escondida de pessoas e de leitores de ecrã. */
 const { title, texto, titleI18n, titleI18nTpl, titleTplPt, textoI18n, tag = 'h2' } = Astro.props;
 const f = site.formulario;
 ---
@@ -19,20 +26,23 @@ const f = site.formulario;
     <TitleSplit text={title} tag={tag} data-i18n={titleI18n} data-i18n-tpl={titleI18nTpl} data-i18n-tpl-pt={titleTplPt} data-i18n-split="1" />
     <p class="muted" style="margin-top:1rem;max-width:40ch" data-i18n={textoI18n}>{texto}</p>
   </div>
-  <form class="contact__form" onsubmit="return false">
-    <div class="field"><label for="cf-nome" data-i18n="common.contactForm.nome">{f.nome}</label><input id="cf-nome" name="nome" type="text" autocomplete="name" placeholder={f.nomePlaceholder} data-i18n="common.contactForm.nomePlaceholder" data-i18n-attr="placeholder"></div>
-    <div class="field"><label for="cf-email" data-i18n="common.contactForm.email">{f.email}</label><input id="cf-email" name="email" type="email" autocomplete="email" placeholder={f.emailPlaceholder} data-i18n="common.contactForm.emailPlaceholder" data-i18n-attr="placeholder"></div>
-    <div class="field"><label for="cf-telefone" data-i18n="common.contactForm.telefone">{f.telefone}</label><input id="cf-telefone" name="telefone" type="tel" autocomplete="tel" placeholder={f.telefonePlaceholder} data-i18n="common.contactForm.telefonePlaceholder" data-i18n-attr="placeholder"></div>
+  <form class="contact__form" action="/contacto.php" method="post" data-msg-ok={f.enviado} data-msg-erro={f.erro}>
+    <input type="hidden" name="pagina" value={Astro.url.pathname}>
+    <div class="contact__hp" aria-hidden="true"><label for="cf-website">Website</label><input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <div class="field"><label for="cf-nome" data-i18n="common.contactForm.nome">{f.nome}</label><input id="cf-nome" name="nome" type="text" required maxlength="120" autocomplete="name" placeholder={f.nomePlaceholder} data-i18n="common.contactForm.nomePlaceholder" data-i18n-attr="placeholder"></div>
+    <div class="field"><label for="cf-email" data-i18n="common.contactForm.email">{f.email}</label><input id="cf-email" name="email" type="email" required maxlength="200" autocomplete="email" placeholder={f.emailPlaceholder} data-i18n="common.contactForm.emailPlaceholder" data-i18n-attr="placeholder"></div>
+    <div class="field"><label for="cf-telefone" data-i18n="common.contactForm.telefone">{f.telefone}</label><input id="cf-telefone" name="telefone" type="tel" maxlength="40" autocomplete="tel" placeholder={f.telefonePlaceholder} data-i18n="common.contactForm.telefonePlaceholder" data-i18n-attr="placeholder"></div>
     <div class="field"><label for="cf-assunto" data-i18n="common.contactForm.assunto">{f.assunto}</label>
       <select id="cf-assunto" name="assunto">
         <option value="" data-i18n="common.contactForm.assuntoPlaceholder">{f.assuntoPlaceholder}</option>
-        <option data-i18n="common.contactForm.assuntoEmpreendimentos">{f.assuntoEmpreendimentos}</option>
-        <option data-i18n="common.contactForm.assuntoInvestimento">{f.assuntoInvestimento}</option>
-        <option data-i18n="common.contactForm.assuntoOutro">{f.assuntoOutro}</option>
+        <option value="Empreendimentos" data-i18n="common.contactForm.assuntoEmpreendimentos">{f.assuntoEmpreendimentos}</option>
+        <option value="Investimento" data-i18n="common.contactForm.assuntoInvestimento">{f.assuntoInvestimento}</option>
+        <option value="Outro assunto" data-i18n="common.contactForm.assuntoOutro">{f.assuntoOutro}</option>
       </select>
     </div>
-    <div class="field"><label for="cf-mensagem" data-i18n="common.contactForm.mensagem">{f.mensagem}</label><textarea id="cf-mensagem" name="mensagem" placeholder={f.mensagemPlaceholder} data-i18n="common.contactForm.mensagemPlaceholder" data-i18n-attr="placeholder"></textarea></div>
-    <label class="check"><input type="checkbox" name="consentimento"> <span data-i18n="common.contactForm.consent">{f.consent}</span> <a href="/politica-de-privacidade/" data-i18n="common.cookies.verPrivacidade">Política de Privacidade</a>.</label>
+    <div class="field"><label for="cf-mensagem" data-i18n="common.contactForm.mensagem">{f.mensagem}</label><textarea id="cf-mensagem" name="mensagem" required maxlength="5000" placeholder={f.mensagemPlaceholder} data-i18n="common.contactForm.mensagemPlaceholder" data-i18n-attr="placeholder"></textarea></div>
+    <label class="check"><input type="checkbox" name="consentimento" value="sim" required> <span data-i18n="common.contactForm.consent">{f.consent}</span> <a href="/politica-de-privacidade/" data-i18n="common.cookies.verPrivacidade">Política de Privacidade</a>.</label>
     <button class="btn" type="submit" data-i18n="common.contactForm.submit">{f.submit}</button>
+    <p class="contact__status" role="status" aria-live="polite"></p>
   </form>
 </div>

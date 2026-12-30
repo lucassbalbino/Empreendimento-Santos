@@ -20,7 +20,9 @@
     "mensagemPlaceholder": "Write your message here…",
     "consent": "I authorise the processing of my data for contact purposes, in accordance with the",
     "submit": "Send message",
-    "email": "Email"
+    "email": "Email",
+    "enviado": "Thank you. Your message has been sent and we will be in touch shortly.",
+    "erro": "Your message could not be sent. Please try again or contact us by email."
   },
   "footer": {
     "blurb": "Building isn't just raising walls, it's raising trust.",

@@ -545,6 +545,8 @@ collections:
               - { label: "Mensagem — exemplo", name: mensagemPlaceholder, widget: string, i18n: true }
               - { label: "Autorização (antes da ligação à Política de Privacidade)", name: consent, widget: text, i18n: true }
               - { label: "Botão de envio", name: submit, widget: string, i18n: true }
+              - { label: "Mensagem depois de enviar", name: enviado, widget: text, i18n: true }
+              - { label: "Mensagem se o envio falhar", name: erro, widget: text, i18n: true }
             i18n: true
           - label: "Rodapé"
             name: footer
@@ -708,6 +710,8 @@ collections:
             fields:
               - { label: "Nota interna", name: _leia, widget: hidden }
               - { label: "Token do Cloudflare Web Analytics", name: cloudflareToken, widget: string, required: false, hint: "Enquanto estiver vazio, o script de estatísticas não é carregado." }
+              - { label: "Nota interna (Google Analytics)", name: _leiaGa, widget: hidden }
+              - { label: "ID do Google Analytics 4", name: ga4Id, widget: string, required: false, pattern: ['^(G-[A-Za-z0-9]{4,})?$', "Tem de começar por G- (ex.: G-AB12CD34EF)"], hint: "Começa por G-. Está em Analytics > Administrador > Fluxos de dados > Site. Vazio = Google Analytics desligado. Só mede quem aceitar a categoria Estatísticas no aviso de cookies." }
 
   # --------------------------------------------------------------- COOKIES
   # O inventário é um documento legal: tem de descrever exatamente o que o site
@@ -766,6 +770,9 @@ collections:
               - { label: "Fornecedor", name: fornecedor, widget: string, hint: "Quem o coloca. Primeira parte (o próprio site) ou o nome da empresa terceira." }
               - { label: "Duração", name: duracao, widget: string, hint: "Ex.: 6 meses, Fecha com o separador, Até ser apagado pelo visitante." }
               - { label: "Finalidade", name: finalidade, widget: text, hint: "Para que serve, em linguagem que o visitante perceba. 'Análise' não chega — diga o que é medido." }
+              # Campo técnico: o item só aparece na Política de Cookies quando
+              # src/data/seo.json > analytics.<requer> está preenchido (ex.: ga4Id).
+              - { label: "Só com", name: requer, widget: hidden, required: false }
         i18n: true
     i18n: true
 

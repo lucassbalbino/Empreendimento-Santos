@@ -31,7 +31,29 @@ Abra **`http://localhost:4321`** (site) e
 Repositório: <https://github.com/lucassbalbino/Empreendimento-Santos> (branch
 `main`). O `repo:` em `public/admin/config.yml` já aponta para ele.
 
-## 2. Publicar na Cloudflare Pages
+## 2. Publicar na Hostinger (alojamento definitivo)
+
+O site está em **https://www.empreendimentossantos.pt**, alojado na Hostinger.
+O workflow `.github/workflows/publicar-hostinger.yml` gera o site e envia o
+`dist/` por FTP a cada push para `main`, por isso o «Publicar» do painel
+atualiza o site sozinho (demora 1–2 minutos; acompanhar em GitHub → Actions).
+
+Configuração, uma só vez:
+
+1. hPanel → **Ficheiros → Contas FTP**: anotar servidor, utilizador e senha.
+2. GitHub → repositório → **Settings → Secrets and variables → Actions →
+   New repository secret**: criar `FTP_SERVER`, `FTP_USERNAME` e
+   `FTP_PASSWORD`. Se a pasta do site não for `public_html/`, criar
+   também a variável `FTP_DIR` (separador *Variables*).
+3. GitHub → **Actions → Publicar na Hostinger → Run workflow** para a primeira
+   publicação.
+4. hPanel → **Segurança → SSL**: ativar o certificado e «Forçar HTTPS».
+5. hPanel → **Emails**: criar a caixa `site@empreendimentossantos.pt`, que é o
+   remetente do formulário de contacto (as mensagens chegam ao email do rodapé).
+
+O formulário (`public/contacto.php`) só funciona aqui: precisa de PHP.
+
+## 2b. Cloudflare Pages (protótipo, substituído pela Hostinger)
 
 **Estado atual:** existe um projeto `empreendimento-santos` na Cloudflare Pages
 (`empreendimento-santos.pages.dev`), mas foi criado via `wrangler pages deploy`

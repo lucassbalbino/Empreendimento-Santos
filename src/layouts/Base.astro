@@ -31,6 +31,11 @@ const {
   preloadImagem,
 } = Astro.props;
 const isHome = Astro.url.pathname === '/';
+// ID do Google Analytics 4 (G-XXXXXXXXXX). Um valor mal escrito não chega ao
+// HTML: um ID inválido faria o gtag.js falhar em todas as páginas sem medir nada.
+const gaId = /^G-[A-Z0-9]{4,}$/.test(String(seoConfig.analytics?.ga4Id || '').trim().toUpperCase())
+  ? String(seoConfig.analytics.ga4Id).trim().toUpperCase()
+  : '';
 // A prop `palette` saiu daqui: servia o andaime de teste da recoloração
 // (palette="test-b46511"), retirado na Task 1. Nenhuma página a passava, por
 // isso a classe palette-* nunca chegou ao <body>.
@@ -426,6 +431,20 @@ const cssVersao = createHash('md5')
       data-src="https://static.cloudflareinsights.com/beacon.min.js"
       data-attr-defer=""
       data-attr-data-cf-beacon={JSON.stringify({ token: seoConfig.analytics.cloudflareToken })}
+    ></script>
+  )}
+  <!-- Google Analytics 4. Mesmo padrão do beacon acima: só entra com um ID
+       a sério em src/data/seo.json > analytics.ga4Id, e entra INERTE. O que o
+       consent.js ativa é o /ga.js (primeira parte), que por sua vez pede o
+       gtag.js ao Google — nada sai para o Google antes de o visitante aceitar
+       Estatísticas. O ID viaja em data-attr-data-ga-id → data-ga-id. -->
+  {gaId && (
+    <script
+      is:inline
+      type="text/plain"
+      data-ams-consent="estatisticas"
+      data-src="/ga.js"
+      data-attr-data-ga-id={gaId}
     ></script>
   )}
 </body>

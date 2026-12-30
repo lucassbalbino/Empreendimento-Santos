@@ -390,7 +390,43 @@
   // fecharMenu() antes de tudo: numa navegação suave o painel fica aberto por
   // trás da página nova (o clique no link já o fecha, mas o botão «anterior»
   // do browser não passa por ele) e o scroll ficaria travado.
-  function onPage() { fecharMenu(); updateHeader(); bindMenu(); bindCounters(); bindLangSwitch(); applyLang(); }
+  // Formulário de contacto (ContactForm.astro → public/contacto.php): envia por
+  // fetch para ficar na página e mostra o resultado em .contact__status, na
+  // língua escolhida (o PT vem de data-msg-ok/-erro, a tradução do painel pelo
+  // mesmo texto). Só conta como enviado se o PHP responder { ok: true } — em
+  // `npm run dev` não há PHP, e o ficheiro servido em texto dá erro, como deve.
+  function bindContactForm() {
+    document.querySelectorAll('form.contact__form').forEach(function (form) {
+      if (form.dataset.bound) return;
+      form.dataset.bound = '1';
+      var status = form.querySelector('.contact__status');
+      var botao = form.querySelector('button[type="submit"]');
+      function mostra(ok) {
+        if (!status) return;
+        var pt = ok ? form.dataset.msgOk : form.dataset.msgErro;
+        status.textContent = i18nGet(ok ? 'common.contactForm.enviado' : 'common.contactForm.erro', pt);
+        status.classList.toggle('is-erro', !ok);
+      }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (form.dataset.aEnviar) return;
+        form.dataset.aEnviar = '1';
+        if (botao) botao.disabled = true;
+        if (status) { status.textContent = ''; status.classList.remove('is-erro'); }
+        fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+          .then(function (r) { return r.json().catch(function () { return null; }); })
+          .then(function (res) {
+            var ok = !!(res && res.ok);
+            if (ok) form.reset();
+            mostra(ok);
+          })
+          .catch(function () { mostra(false); })
+          .then(function () { delete form.dataset.aEnviar; if (botao) botao.disabled = false; });
+      });
+    });
+  }
+
+  function onPage() { fecharMenu(); updateHeader(); bindMenu(); bindCounters(); bindLangSwitch(); applyLang(); bindContactForm(); }
   // Dispara na 1.ª carga e em cada navegação suave.
   document.addEventListener('astro:page-load', onPage);
 })();

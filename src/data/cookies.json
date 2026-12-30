@@ -20,7 +20,7 @@
       "id": "marketing",
       "obrigatoria": false,
       "nome": "Marketing",
-      "descricao": "Permitem medir campanhas e mostrar conteúdo de terceiros (mapas, vídeos, redes sociais). Hoje o site não usa nenhum; a categoria fica preparada para quando usar."
+      "descricao": "Permitem mostrar conteúdo de terceiros, como mapas, vídeos e redes sociais, e medir campanhas. Hoje servem apenas o mapa da página de Contactos (OpenStreetMap)."
     }
   ],
   "inventario": [
@@ -28,7 +28,7 @@
       "nome": "ams-consent",
       "categoria": "necessarios",
       "tipo": "Cookie",
-      "fornecedor": "amsantos.pt (primeira parte)",
+      "fornecedor": "empreendimentossantos.pt (primeira parte)",
       "duracao": "6 meses",
       "finalidade": "Guarda a escolha feita neste aviso, para não voltar a perguntar em cada página."
     },
@@ -36,7 +36,7 @@
       "nome": "ams-lang",
       "categoria": "necessarios",
       "tipo": "localStorage",
-      "fornecedor": "amsantos.pt (primeira parte)",
+      "fornecedor": "empreendimentossantos.pt (primeira parte)",
       "duracao": "Até ser apagado pelo visitante",
       "finalidade": "Guarda o idioma escolhido no seletor PT/EN/FR."
     },
@@ -44,7 +44,7 @@
       "nome": "ams-preloaded",
       "categoria": "necessarios",
       "tipo": "sessionStorage",
-      "fornecedor": "amsantos.pt (primeira parte)",
+      "fornecedor": "empreendimentossantos.pt (primeira parte)",
       "duracao": "Fecha com o separador",
       "finalidade": "Regista que a animação de entrada já foi vista, para não a repetir a cada página."
     },
@@ -55,6 +55,32 @@
       "fornecedor": "Cloudflare, Inc.",
       "duracao": "Não armazena identificadores no equipamento",
       "finalidade": "Contagem agregada de visitas e páginas vistas. Só é carregado depois de aceitar a categoria Estatísticas."
+    },
+    {
+      "nome": "_osm_totp_token",
+      "categoria": "marketing",
+      "tipo": "Cookie",
+      "fornecedor": "OpenStreetMap Foundation (openstreetmap.org)",
+      "duracao": "1 hora",
+      "finalidade": "Gravado pelo mapa da página de Contactos, que é um serviço externo. É usado pelo OpenStreetMap para a segurança do seu próprio site; nós não o lemos. O mapa só é carregado depois de aceitar a categoria Marketing."
+    },
+    {
+      "nome": "_ga",
+      "categoria": "estatisticas",
+      "tipo": "Cookie",
+      "fornecedor": "Google Ireland Limited (Google Analytics), gravado no domínio empreendimentossantos.pt",
+      "duracao": "13 meses",
+      "finalidade": "Distingue visitantes de forma pseudónima (um número aleatório, sem nome nem email) para contar visitas, páginas vistas e de onde vêm os visitantes. Só é gravado depois de aceitar a categoria Estatísticas.",
+      "requer": "ga4Id"
+    },
+    {
+      "nome": "_ga_<ID>",
+      "categoria": "estatisticas",
+      "tipo": "Cookie",
+      "fornecedor": "Google Ireland Limited (Google Analytics), gravado no domínio empreendimentossantos.pt",
+      "duracao": "13 meses",
+      "finalidade": "Guarda o estado da visita em curso (início da sessão e número de páginas vistas). Só é gravado depois de aceitar a categoria Estatísticas.",
+      "requer": "ga4Id"
     }
   ]
 }

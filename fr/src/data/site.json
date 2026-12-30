@@ -20,7 +20,9 @@
     "mensagem": "Message",
     "mensagemPlaceholder": "Écrivez votre message ici…",
     "consent": "J'autorise le traitement de mes données à des fins de contact, conformément à la",
-    "submit": "Envoyer le message"
+    "submit": "Envoyer le message",
+    "enviado": "Merci. Votre message a bien été envoyé et nous vous contacterons rapidement.",
+    "erro": "Votre message n'a pas pu être envoyé. Veuillez réessayer ou nous contacter par e-mail."
   },
   "footer": {
     "blurb": "Construire, ce n'est pas seulement élever des murs, c'est élever la confiance.",

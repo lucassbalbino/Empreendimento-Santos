@@ -657,6 +657,33 @@ body.is-home .site-footer{ position:relative; z-index:1; }
    encher o ecrã do telemóvel só com mapa. */
 .split__mapa{ aspect-ratio:4/5; width:100%; height:auto; border:0; display:block; }
 @media (max-width:760px){ .split__mapa{ aspect-ratio:4/3; } }
+/* O mapa espera pelo consentimento (categoria Marketing). A moldura é a mesma
+   4/5 → 4/3; enquanto o /consent.js não lhe der src (data-ams-ativado), o
+   iframe fica escondido e o aviso ocupa a moldura com o padrão do .ph--dark. */
+.mapa{
+  position:relative; aspect-ratio:4/5; width:100%;
+  background:
+    repeating-linear-gradient(45deg,
+      rgba(255,255,255,.04) 0, rgba(255,255,255,.04) 1px,
+      transparent 1px, transparent 11px),
+    var(--dark-soft);
+  border:1px solid rgba(255,255,255,.12);
+}
+@media (max-width:760px){ .mapa{ aspect-ratio:4/3; } }
+.mapa iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; display:block; }
+.mapa iframe:not([data-ams-ativado]){ display:none; }
+.mapa iframe[data-ams-ativado] + .mapa__aviso{ display:none; }
+.mapa__aviso{
+  position:absolute; inset:0; overflow:auto;
+  display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:1.4rem;
+  padding:clamp(1.25rem, 5%, 2.5rem);
+  color:var(--on-dark-soft);
+}
+.mapa__aviso p{ margin:0; max-width:34ch; }
+/* <button> e não <a>: tira o fundo e os bordos do browser, como o .contact__form .btn. */
+.mapa__aviso .btn{ background:none; border:0; border-bottom:1px solid rgba(255,255,255,.5); padding-left:0; padding-right:0; cursor:pointer; font-family:inherit; }
+.mapa__link{ color:var(--on-dark); text-decoration:underline; text-underline-offset:.25em; }
+.mapa__link:hover{ color:var(--accent-dk); }
 .split__body .display{ margin:.4rem 0 1.6rem; }
 
 /* Títulos de secção — a mesma tipografia (Fraunces; ver a nota das fontes no
@@ -1992,6 +2019,15 @@ body.is-equipa .contact p{ font-size:18px; }
 .check{ display:flex; gap:.7rem; align-items:flex-start; font-size:calc(.8rem * var(--type-scale) * var(--fk)); color:var(--ink-soft); }
 .check input{ margin-top:.25rem; }
 .contact__form .btn{ justify-self:start; margin-top:.6rem; background:none; border:0; border-bottom:1px solid var(--ink); cursor:pointer; }
+.contact__form .btn:disabled{ opacity:.5; cursor:wait; }
+/* Resultado do envio (main.js > bindContactForm). Vazio não ocupa espaço. O
+   erro distingue-se pelo traço à esquerda e não só pela cor (WCAG 1.4.1). */
+.contact__status{ margin:0; font-size:calc(.85rem * var(--type-scale) * var(--fk)); color:var(--paper); }
+.contact__status:empty{ display:none; }
+.contact__status.is-erro{ border-left:2px solid currentColor; padding-left:.7rem; }
+/* Armadilha para robôs: fora do ecrã em vez de display:none, que alguns
+   robôs detetam e saltam. */
+.contact__hp{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
 
 /* ---- Painel castanho do formulário (todas as páginas) ----
    Só a parte de preenchimento é castanha — a secção mantém o seu fundo e o

@@ -33,19 +33,24 @@ jurídica**. Ambas abrem com um aviso nesse sentido no código.
 - **Onde:** `src/pages/politica-de-cookies.astro`, `src/pages/politica-de-privacidade.astro`
 - **Quem decide:** quem responde legalmente pela AM Santos
 
-### 1.3 O formulário de contacto não envia nada
+### 1.3 Formulário de contacto — ligado, falta configurar na Hostinger
 
-`<form class="contact__form" onsubmit="return false">` — o formulário está
-inerte. Quem o preencher e carregar em «Enviar mensagem» não envia coisa
-nenhuma e não recebe erro nenhum. É a pior falha de todas as desta lista,
-porque parece funcionar.
+O formulário envia para `/contacto.php` (`public/contacto.php`), que corre no
+alojamento da Hostinger e manda a mensagem por email a partir do próprio
+domínio. Não há serviço de terceiros: o único subcontratante é a Hostinger.
+Em `npm run dev` não há PHP, por isso ali o envio dá sempre erro.
 
-Escolher o destino (email direto, serviço de formulários tipo Formspree/Netlify
-Forms, ou CRM). **Seja qual for, é um subcontratante** e tem de constar da
-Política de Privacidade pelo nome, com contrato do artigo 28.º do RGPD.
+Falta, no servidor:
+- as mensagens vão para o email do rodapé (painel: Geral → Rodapé → E-mail),
+  lido no build — mudar esse campo muda o destino;
+- o remetente (`REMETENTE` no topo de `public/contacto.php`) é
+  `site@empreendimentossantos.pt`: criar essa caixa no hPanel (Emails). Tem
+  de ser do domínio alojado na Hostinger, senão o email falha o SPF;
+- fazer um envio de teste no site publicado e ver se não cai no spam.
 
-- **Onde:** `src/components/ContactForm.astro:10`
-- **Quem decide:** cliente escolhe o serviço; implementação é técnica
+A Hostinger tem de constar da Política de Privacidade pelo nome (ver 1.5).
+
+- **Onde:** `public/contacto.php`, `src/components/ContactForm.astro`
 
 ### 1.4 A newsletter também não está ligada
 
@@ -118,11 +123,21 @@ pelo consentimento da categoria Estatísticas).
 
 Depois de preencher, correr `npm run cookies` para reconfirmar.
 
-### 4.2 Domínio
+### 4.1b Google Analytics 4
 
-`seo.json > dominio` está em `https://www.amsantos.pt`. Confirmar que é mesmo
-este o domínio final antes de publicar — muda canonical, sitemap, robots,
-Open Graph e JSON-LD de uma vez.
+A conta e o fluxo já existem (criados pelo cliente em dezembro de 2026). Falta:
+
+1. Colar o ID `G-…` em `seo.json > analytics.ga4Id` (ou no CMS).
+2. No Analytics, desligar **"Alterações de página com base em eventos do
+   histórico do navegador"** na medição otimizada do fluxo. Sem isto, cada
+   navegação conta duas vezes (ver `docs/COOKIES.md` §9).
+3. Confirmar a retenção a 14 meses e o Google Signals desligado.
+4. Depois de publicar no domínio, ver as visitas em *Relatórios → Tempo real*.
+
+### 4.2 Domínio — resolvido
+
+`seo.json > dominio` é `https://www.empreendimentossantos.pt` (alojado na
+Hostinger). O `.htaccess` redireciona o endereço sem www para o com www.
 
 ---
 

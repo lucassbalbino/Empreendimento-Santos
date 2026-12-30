@@ -23,7 +23,9 @@
     "mensagem": "Mensagem",
     "mensagemPlaceholder": "Escreva aqui a sua mensagem…",
     "consent": "Autorizo o tratamento dos meus dados para efeitos de contacto, nos termos da",
-    "submit": "Enviar mensagem"
+    "submit": "Enviar mensagem",
+    "enviado": "Obrigado. A sua mensagem foi enviada e entraremos em contacto brevemente.",
+    "erro": "Não foi possível enviar a mensagem. Tente de novo ou contacte-nos por email."
   },
   "footer": {
     "blurb": "Construir não é só erguer paredes, é elevar confiança.",

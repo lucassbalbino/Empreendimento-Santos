@@ -14,6 +14,7 @@ partir a conformidade, e o que continua a exigir decisão humana.
 | Ficheiro | Papel |
 |---|---|
 | `src/data/cookies.json` | **Fonte única de verdade.** Categorias, validade e inventário. |
+| `public/ga.js` | Google Analytics 4: arranque único, páginas vistas nas navegações suaves, limpeza ao revogar (§9). |
 | `public/consent.js` | O núcleo: lê/grava o registo, decide quando mostrar o aviso, prende o foco, ativa os scripts inertes. |
 | `src/components/CookieBanner.astro` | Só markup. Sem `<script>` — os eventos são ligados por delegação. |
 | `public/styles.css` (fim) | Desenho das duas camadas. |
@@ -30,8 +31,8 @@ Três, e só três:
 - **`necessarios`** — sempre ativos, isentos de consentimento. Cobre o registo
   da própria escolha (`ams-consent`), o idioma (`ams-lang`) e a marca de que a
   animação de entrada já foi vista (`ams-preloaded`).
-- **`estatisticas`** — hoje só o Cloudflare Web Analytics.
-- **`marketing`** — hoje vazia; existe preparada para mapas, vídeos e pixels.
+- **`estatisticas`** — Cloudflare Web Analytics e Google Analytics 4 (ambos desligados até haver token/ID, ver §9).
+- **`marketing`** — hoje só o mapa do OpenStreetMap na /contactos (iframe inerte, ver §5); preparada também para vídeos e pixels.
 
 **Porque é que o idioma não é um interruptor.** A Lei n.º 41/2004 isenta o
 armazenamento estritamente necessário a um serviço que o utilizador pediu — e a
@@ -90,10 +91,14 @@ consentida cria um `<script>` real com o `src` de `data-src` e cada
 `data-attr-X` convertido no atributo `X`. Corre na primeira carga, em cada
 navegação e sempre que o consentimento muda.
 
-Para *iframes* (mapas, vídeos) o padrão é o mesmo em espírito: não pôr o `src`
-no HTML. Guardar o endereço num `data-src` e preenchê-lo a partir de um listener
-de `ams:consent`, mostrando entretanto um marcador com um botão que abre o
-painel. **Um iframe externo lê e escreve no equipamento tal como um script.**
+Para *iframes* (mapas, vídeos) basta não pôr o `src` no HTML:
+`<iframe data-src="https://…" data-ams-consent="marketing">`. O `consent.js`
+dá-lhe o `src` quando a categoria é aceite e **tira-o** se deixar de o ser.
+Enquanto não houver `data-ams-ativado`, mostrar um aviso no lugar, com um botão
+`data-cookies="abrir"` e, se fizer sentido, uma ligação direta ao serviço. O
+mapa da /contactos (`.mapa` no CSS) é o exemplo. **Um iframe externo lê e
+escreve no equipamento tal como um script** — o do OpenStreetMap grava o
+`_osm_totp_token`.
 
 **Passo 2 — declarar no inventário.** Acrescentar uma linha a
 `src/data/cookies.json > inventario` (ou pelo CMS, em *Cookies (inventário)*)
@@ -143,7 +148,7 @@ se consegue recusar só com o teclado.
 
 1. Abrir o site numa janela anónima.
 2. Ferramentas → *Application* → *Cookies*: **não pode existir `ams-consent`**.
-   Separador *Network*, filtro por domínio: nenhum pedido para fora de `amsantos.pt`.
+   Separador *Network*, filtro por domínio: nenhum pedido para fora de `empreendimentossantos.pt`.
 3. Carregar **Rejeitar tudo**. O cookie aparece com as opcionais a `false`.
    Recarregar: o aviso não volta.
 4. Rodapé → **Definições de cookies**. O painel abre com os interruptores no
@@ -181,3 +186,36 @@ legalmente pela empresa:
   no `seo.json` está vazio. Quando for preenchido, o beacon já entra pela via
   correta (inerte, ativado por consentimento) — mas convém reconfirmar com o
   `npm run cookies` a seguir.
+
+---
+
+## 9. Google Analytics 4
+
+Desligado enquanto `src/data/seo.json > analytics.ga4Id` estiver vazio (no CMS:
+*SEO → Estatísticas → ID do Google Analytics 4*). Com um ID `G-…`:
+
+- o `Base.astro` põe em todas as páginas um molde inerte do **`/ga.js`**
+  (primeira parte), categoria `estatisticas`. Um ID mal escrito não chega ao HTML;
+- o `consent.js` ativa-o só depois de o visitante aceitar Estatísticas. O
+  `/ga.js` carrega o `gtag.js` **uma vez** e envia um `page_view` em cada
+  `astro:page-load` (as navegações do ViewTransitions não recarregam a página),
+  com o endereço normalizado para terminar em `/`;
+- publicidade sempre negada (`ad_storage`, `ad_user_data`, `ad_personalization`),
+  Google Signals e personalização de anúncios desligados, cookies `_ga` a 13 meses;
+- ao recusar ou revogar: `ga-disable-<ID>`, `analytics_storage: denied` e os
+  cookies `_ga`/`_ga_<ID>` apagados no domínio de topo;
+- a Política de Cookies passa a listar `_ga` e `_ga_<ID>` (itens com
+  `"requer": "ga4Id"` no `cookies.json`) e a Política de Privacidade passa a
+  nomear a Google Ireland e a transferência para os EUA (Data Privacy Framework).
+  Sem ID, nenhuma das duas fala do Google.
+
+**Obrigatório no painel do Analytics** (Administrador → Fluxos de dados → Site →
+Medição otimizada → engrenagem → *Visualizações de página*): desligar **"Alterações
+de página com base em eventos do histórico do navegador"**. Senão o GA conta
+também, por conta própria, cada navegação suave — e cada página conta duas vezes.
+
+Configuração da propriedade combinada com o cliente: retenção de dados 14 meses,
+Google Signals desligado, termos de tratamento de dados aceites.
+
+Testar: com um ID preenchido, `npm run cookies` e `npm run cookies:e2e`; no
+Analytics, *Administrador → DebugView* ou *Relatórios → Tempo real*.

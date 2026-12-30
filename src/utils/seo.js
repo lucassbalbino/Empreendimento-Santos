@@ -5,7 +5,7 @@ import seo from '../data/seo.json';
    ficheiro propaga para canonical, Open Graph, sitemap, robots e JSON-LD.
    --------------------------------------------------------------------------- */
 
-/** Domínio sem barra final: "https://www.amsantos.pt" */
+/** Domínio sem barra final: "https://www.empreendimentossantos.pt" */
 export const DOMINIO = seo.dominio.replace(/\/+$/, '');
 
 /**

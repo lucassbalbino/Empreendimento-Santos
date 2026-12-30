@@ -1,6 +1,6 @@
 {
   "_leia": "Fonte única de verdade do SEO. Mudar o domínio aqui propaga para canonical, sitemap.xml, robots.txt, Open Graph e JSON-LD. Ver docs/SEO.md.",
-  "dominio": "https://www.amsantos.pt",
+  "dominio": "https://www.empreendimentossantos.pt",
   "indexavel": true,
   "idioma": "pt-PT",
   "ogLocale": "pt_PT",
@@ -38,7 +38,7 @@
     "regiao": "Lisboa",
     "pais": "PT",
     "telefone": "+351 210 000 000",
-    "email": "geral@amsantos.pt",
+    "email": "geral@amsconstrucoes.com",
     "latitude": 38.7617,
     "longitude": -9.3734,
     "horario": "Mo-Fr 09:00-18:00"
@@ -95,6 +95,8 @@
   },
   "analytics": {
     "_leia": "Token do Cloudflare Web Analytics. Enquanto estiver vazio, o script NAO e injetado — um beacon com token de exemplo falha em todas as paginas, gasta um pedido e enche a consola de erros.",
-    "cloudflareToken": ""
+    "cloudflareToken": "",
+    "_leiaGa": "ID de medicao do Google Analytics 4 (G-XXXXXXXXXX), em Administrador > Fluxos de dados > Site. Enquanto estiver vazio, o GA nao e carregado e a politica nao o menciona. Com ID, so arranca depois de o visitante aceitar Estatisticas. Ver docs/COOKIES.md §9.",
+    "ga4Id": ""
   }
 }

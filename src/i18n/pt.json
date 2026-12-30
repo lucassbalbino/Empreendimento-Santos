@@ -145,9 +145,14 @@
         },
         "marketing": {
           "nome": "Marketing",
-          "descricao": "Permitem medir campanhas e mostrar conteúdo de terceiros (mapas, vídeos, redes sociais). Hoje o site não usa nenhum; a categoria fica preparada para quando usar."
+          "descricao": "Permitem mostrar conteúdo de terceiros, como mapas, vídeos e redes sociais, e medir campanhas. Hoje servem apenas o mapa da página de Contactos (OpenStreetMap)."
         }
       }
+    },
+    "mapa": {
+      "aviso": "O mapa é fornecido pelo OpenStreetMap, um serviço externo que grava um cookie no seu equipamento. Mostramo-lo se aceitar os cookies de Marketing.",
+      "ativar": "Ativar o mapa",
+      "abrir": "Abrir no OpenStreetMap"
     }
   },
   "home": {

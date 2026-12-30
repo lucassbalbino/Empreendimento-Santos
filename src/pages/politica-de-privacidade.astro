@@ -31,7 +31,14 @@ const migalhas = [
   { nome: 'Política de Privacidade', caminho: '/politica-de-privacidade' },
 ];
 
-const atualizado = '2026-08-23';
+/* Os parágrafos sobre o Google Analytics só são impressos quando há um ID em
+   src/data/seo.json > analytics.ga4Id — o mesmo interruptor que liga o script
+   no Base.astro. Sem ID, a política não nomeia um prestador que não existe. */
+const ga = String(seo.analytics?.ga4Id || '').trim() !== '';
+/* O mapa da /contactos só existe com coordenadas no NAP (ver contactos.astro). */
+const mapa = seo.nap?.latitude != null && seo.nap?.longitude != null;
+
+const atualizado = '2026-12-28';
 const atualizadoLegivel = new Intl.DateTimeFormat('pt-PT', {
   day: 'numeric', month: 'long', year: 'numeric',
 }).format(new Date(atualizado));
@@ -78,12 +85,25 @@ const atualizadoLegivel = new Intl.DateTimeFormat('pt-PT', {
             <strong>Subscrição da newsletter</strong> — apenas o endereço de email e o
             número de telefone.
           </li>
-          <li>
-            <strong>Dados técnicos de navegação</strong> — se autorizar a categoria
-            «Estatísticas», são recolhidas contagens agregadas de visitas e páginas
-            vistas. Não são associadas a si nem permitem identificá-lo. Ver a
-            <a href="/politica-de-cookies/">Política de Cookies</a>.
-          </li>
+          {ga ? (
+            <li>
+              <strong>Dados técnicos de navegação</strong> — se autorizar a categoria
+              «Estatísticas», usamos o Google Analytics para saber que páginas são
+              vistas, quanto tempo dura a visita, de onde chega (pesquisa, redes
+              sociais, acesso direto), o tipo de dispositivo e navegador e a região
+              aproximada. Estes dados ficam associados a um identificador aleatório
+              guardado num cookie, e não ao seu nome ou contacto. Não os usamos para o
+              identificar nem para publicidade. Ver a
+              <a href="/politica-de-cookies/">Política de Cookies</a>.
+            </li>
+          ) : (
+            <li>
+              <strong>Dados técnicos de navegação</strong> — se autorizar a categoria
+              «Estatísticas», são recolhidas contagens agregadas de visitas e páginas
+              vistas. Não são associadas a si nem permitem identificá-lo. Ver a
+              <a href="/politica-de-cookies/">Política de Cookies</a>.
+            </li>
+          )}
         </ul>
         <p>
           Não recolhemos categorias especiais de dados (saúde, convicções, filiação) nem
@@ -133,6 +153,14 @@ const atualizadoLegivel = new Intl.DateTimeFormat('pt-PT', {
             <strong>Registo do consentimento de cookies</strong> — 180 dias, findos os
             quais lhe voltamos a perguntar.
           </li>
+          {ga && (
+            <li>
+              <strong>Estatísticas de navegação (Google Analytics)</strong> — os dados
+              associados ao identificador aleatório são apagados ao fim de
+              <strong>14 meses</strong>; o cookie que o guarda expira ao fim de
+              13 meses.
+            </li>
+          )}
         </ul>
 
         <h2>5. Quem tem acesso</h2>
@@ -143,6 +171,26 @@ const atualizadoLegivel = new Intl.DateTimeFormat('pt-PT', {
           aplicável, plataforma de envio de newsletter —, todos vinculados por contrato
           de subcontratação nos termos do artigo 28.º do RGPD.
         </p>
+        {ga && (
+          <p>
+            As estatísticas de navegação são tratadas pela <strong>Google Ireland
+            Limited</strong> (Gordon House, Barrow Street, Dublin 4, Irlanda), através do
+            Google Analytics, nos termos de tratamento de dados que a Google disponibiliza
+            aos seus clientes. Desligámos as funcionalidades de publicidade e os Google
+            Signals, e os dados não são partilhados com outros produtos da Google.
+          </p>
+        )}
+        {mapa && (
+          <p>
+            Se aceitar a categoria «Marketing», a página de Contactos mostra um mapa do
+            <strong>OpenStreetMap</strong>, fornecido pela OpenStreetMap Foundation
+            (Reino Unido). Para lhe enviar o mapa, o OpenStreetMap recebe o seu endereço
+            IP e grava um cookie de curta duração, que trata como responsável próprio,
+            nos termos da sua
+            <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">política de privacidade</a>.
+            O Reino Unido beneficia de uma decisão de adequação da Comissão Europeia.
+          </p>
+        )}
         <p>
           Não vendemos, alugamos nem cedemos os seus dados a terceiros para fins
           comerciais próprios destes.
@@ -156,6 +204,14 @@ const atualizadoLegivel = new Intl.DateTimeFormat('pt-PT', {
           cláusulas contratuais-tipo, com as garantias adicionais que se mostrem
           necessárias.
         </p>
+        {ga && (
+          <p>
+            É o caso do Google Analytics: a Google pode tratar estes dados nos Estados
+            Unidos. A Google LLC está certificada no Quadro de Privacidade de Dados
+            UE-EUA (EU-U.S. Data Privacy Framework), reconhecido pela Comissão Europeia
+            como garantia de proteção adequada.
+          </p>
+        )}
 
         <h2>7. Os seus direitos</h2>
         <p>Enquanto titular dos dados, pode a qualquer momento:</p>

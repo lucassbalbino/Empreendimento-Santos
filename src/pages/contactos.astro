@@ -11,12 +11,21 @@ import seo from '../data/seo.json';
 /* A morada é a do rodapé — uma só fonte, para as duas nunca divergirem. */
 const moradaLinhas = site.footer.morada.split('\n');
 
-/* Mapa do OpenStreetMap: sem cookies de terceiros, por isso não precisa de
-   esperar pelo consentimento (o Google Maps precisaria). As coordenadas são as
-   do NAP em seo.json; a janela é ~1,4 km à volta do marcador. */
+/* Mapa do OpenStreetMap. Espera pelo consentimento da categoria Marketing: o
+   embed grava um cookie (_osm_totp_token, ~1 hora, em .openstreetmap.org) e
+   envia o IP do visitante ao OpenStreetMap — verificado em Chrome em dez/2026.
+   O iframe nasce sem src (o endereço vai em data-src) e é o /consent.js que o
+   liga e desliga. Até lá mostra-se um aviso com acesso às definições de
+   cookies e uma ligação direta para o mapa, que não precisa de consentimento
+   (é o visitante a sair para outro site). As coordenadas são as do NAP em
+   seo.json; a janela é ~1,4 km à volta do marcador. */
 const { latitude: lat, longitude: lon } = seo.nap;
-const mapaSrc = lat != null && lon != null
+const temMapa = lat != null && lon != null;
+const mapaSrc = temMapa
   ? `https://www.openstreetmap.org/export/embed.html?bbox=${[lon - 0.008, lat - 0.0045, lon + 0.008, lat + 0.0045].map((n) => n.toFixed(4)).join(',')}&layer=mapnik&marker=${lat},${lon}`
+  : null;
+const mapaLink = temMapa
+  ? `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=17/${lat}/${lon}`
   : null;
 ---
 <Base flat footerDestaque tipoPagina="ContactPage">
@@ -58,7 +67,16 @@ const mapaSrc = lat != null && lon != null
           </div>
           <div class="split__media">
             {mapaSrc
-              ? <iframe class="split__mapa" src={mapaSrc} title={contactos.onde.mapaLabel} data-i18n="contactos.onde.mapaLabel" data-i18n-attr="title" loading="lazy" referrerpolicy="no-referrer"></iframe>
+              ? (
+                <div class="mapa">
+                  <iframe data-src={mapaSrc} data-ams-consent="marketing" title={contactos.onde.mapaLabel} data-i18n="contactos.onde.mapaLabel" data-i18n-attr="title" loading="lazy" referrerpolicy="no-referrer"></iframe>
+                  <div class="mapa__aviso">
+                    <p data-i18n="common.mapa.aviso">O mapa é fornecido pelo OpenStreetMap, um serviço externo que grava um cookie no seu equipamento. Mostramo-lo se aceitar os cookies de Marketing.</p>
+                    <button type="button" class="btn" data-cookies="abrir" data-i18n="common.mapa.ativar">Ativar o mapa</button>
+                    <a class="mapa__link" href={mapaLink} target="_blank" rel="noopener noreferrer" data-i18n="common.mapa.abrir">Abrir no OpenStreetMap</a>
+                  </div>
+                </div>
+              )
               : <div class="ph ph--dark" data-label={contactos.onde.mapaLabel}></div>}
           </div>
         </div>

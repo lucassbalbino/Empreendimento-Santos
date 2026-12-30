@@ -1,0 +1,65 @@
+# Publica o site na Hostinger a cada push para main — incluindo o «Publicar»
+# do painel (Sveltia), que é um commit no GitHub.
+#
+# Gera o site (npm run build → dist/) e envia o dist/ por FTP para a pasta do
+# site na Hostinger. O envio é incremental: só sobem os ficheiros que mudaram
+# (o estado fica em .ftp-deploy-sync-state.json, no servidor).
+#
+# Precisa de três secrets no GitHub (Settings → Secrets and variables →
+# Actions → New repository secret), com os dados do hPanel → Ficheiros →
+# Contas FTP:
+#   FTP_SERVER    ex.: ftp.amsconstrucoes.com (ou o IP mostrado no hPanel)
+#   FTP_USERNAME  ex.: u123456789 ou u123456789.amsconstrucoes.com
+#   FTP_PASSWORD  a senha da conta FTP
+# E, opcional, a variável FTP_DIR (mesmo ecrã, separador Variables) se a pasta
+# do site não for public_html/.
+#
+# Sem os secrets o workflow não falha: gera o site e avisa que não publicou.
+# Para publicar à mão: Actions → Publicar na Hostinger → Run workflow.
+name: Publicar na Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Dois pushes seguidos não sobem ao mesmo tempo; o mais recente ganha.
+concurrency:
+  group: publicar-hostinger
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Verificar se o FTP está configurado
+        id: ftp
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        run: |
+          if [ -z "$FTP_SERVER" ]; then
+            echo "::warning::Secrets FTP_* por configurar — o site foi gerado mas NÃO foi publicado."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Enviar para a Hostinger (FTP)
+        if: steps.ftp.outputs.ok == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: ${{ vars.FTP_DIR || 'public_html/' }}

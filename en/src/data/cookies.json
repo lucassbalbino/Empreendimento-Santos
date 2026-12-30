@@ -9,7 +9,7 @@
       "descricao": "They count visits in aggregate so we can see which pages are useful. Without them we do not know what to improve, but the site works just the same."
     },
     {
-      "descricao": "They allow campaigns to be measured and third-party content to be shown (maps, videos, social networks). The site uses none today; the category is ready for when it does.",
+      "descricao": "They allow third-party content such as maps, videos and social networks to be shown, and campaigns to be measured. Today they are only used for the map on the Contact page (OpenStreetMap).",
       "nome": "Marketing"
     }
   ]

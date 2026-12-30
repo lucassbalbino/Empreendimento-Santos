@@ -27,7 +27,7 @@ const migalhas = [
 
 /* Data da última revisão do TEXTO, escrita à mão de propósito. Derivá-la da
    data do build faria a página anunciar uma revisão que ninguém fez. */
-const atualizado = '2026-08-23';
+const atualizado = '2026-12-28';
 const atualizadoLegivel = new Intl.DateTimeFormat('pt-PT', {
   day: 'numeric', month: 'long', year: 'numeric',
 }).format(new Date(atualizado));
@@ -36,9 +36,13 @@ const meses = Math.round(cookies.validadeDias / 30);
 
 /* Agrupa o inventário pela categoria a que pertence, na ordem em que as
    categorias estão declaradas — a mesma ordem em que aparecem no painel. */
+/* Itens com `requer` (ex.: os _ga do Google Analytics) só entram quando o
+   serviço está ligado em src/data/seo.json > analytics.<requer>. Declarar um
+   cookie que o site não grava também é informação errada ao visitante. */
+const ativo = (i) => !i.requer || String(seo.analytics?.[i.requer] || '').trim() !== '';
 const porCategoria = cookies.categorias.map((cat) => ({
   ...cat,
-  itens: cookies.inventario.filter((i) => i.categoria === cat.id),
+  itens: cookies.inventario.filter((i) => i.categoria === cat.id && ativo(i)),
 }));
 ---
 <Base flat trilhoItens={migalhas}>

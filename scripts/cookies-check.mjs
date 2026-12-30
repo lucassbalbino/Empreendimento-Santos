@@ -194,6 +194,11 @@ for (const ficheiro of paginas) {
     if (!inerte) aviso(pagina, 'analytics sem gate',
       'há token de Cloudflare configurado mas nenhum script inerte de estatísticas nesta página');
   }
+  if (seo.analytics?.ga4Id) {
+    const inerte = $('script[type="text/plain"][data-ams-consent="estatisticas"][data-src="/ga.js"][data-attr-data-ga-id]').length > 0;
+    if (!inerte) aviso(pagina, 'GA4 sem gate',
+      'há ga4Id configurado mas o molde inerte do /ga.js não está nesta página (ou o ID foi recusado por ser inválido)');
+  }
 }
 
 /* --------------------------------------------------------- regras globais -- */
@@ -214,7 +219,9 @@ for (const rotaLegal of ['politica-de-cookies', 'politica-de-privacidade']) {
 const ficheiroPolitica = join(DIST, 'politica-de-cookies', 'index.html');
 if (existsSync(ficheiroPolitica)) {
   const texto = cheerio.load(readFileSync(ficheiroPolitica, 'utf8')).text();
-  for (const item of cookies.inventario) {
+  // Itens com `requer` só são impressos quando esse campo do seo.json > analytics
+  // está preenchido (ver politica-de-cookies.astro); os outros têm de estar sempre.
+  for (const item of cookies.inventario.filter((i) => !i.requer || String(seo.analytics?.[i.requer] || '').trim())) {
     verifica(texto.includes(item.nome), '/politica-de-cookies/', 'inventário não declarado',
       `"${item.nome}" está no cookies.json mas não aparece na página`);
   }

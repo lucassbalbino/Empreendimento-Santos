@@ -1,0 +1,17 @@
+# Servidor Apache da Hostinger. O build copia este ficheiro para dist/.
+#
+# Página 404 do próprio site (src/pages/404.astro) em vez da do servidor.
+ErrorDocument 404 /404.html
+
+# Um só endereço: sem www → com www (é o de seo.json > dominio, o que vai nas
+# canonical e no sitemap). Seguro atrás do CDN, porque compara o nome do
+# domínio e não o protocolo.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^empreendimentossantos\.pt$ [NC]
+RewriteRule ^ https://www.empreendimentossantos.pt%{REQUEST_URI} [L,R=301]
+
+# Sem listagem de pastas onde não haja index.html.
+Options -Indexes
+
+# O HTTPS força-se no hPanel (Segurança → SSL → Forçar HTTPS), não aqui: atrás
+# do CDN da Hostinger um redirecionamento por %{HTTPS} pode entrar em ciclo.

@@ -74,6 +74,11 @@
       "verPrivacidade": "Privacy Policy",
       "definicoes": "Cookie settings",
       "categorias": { "marketing": { "nome": "Marketing" } }
+    },
+    "mapa": {
+      "aviso": "The map is provided by OpenStreetMap, an external service that stores a cookie on your device. We show it if you accept Marketing cookies.",
+      "ativar": "Turn on the map",
+      "abrir": "Open in OpenStreetMap"
     }
   },
   "home": { "hero": { "title": "Santos Development" } }

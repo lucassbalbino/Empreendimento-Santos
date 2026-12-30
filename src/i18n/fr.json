@@ -69,6 +69,11 @@
       "verPrivacidade": "Politique de Confidentialité",
       "definicoes": "Paramètres des cookies",
       "categorias": { "marketing": { "nome": "Marketing" } }
+    },
+    "mapa": {
+      "aviso": "La carte est fournie par OpenStreetMap, un service externe qui enregistre un cookie sur votre appareil. Nous l'affichons si vous acceptez les cookies Marketing.",
+      "ativar": "Activer la carte",
+      "abrir": "Ouvrir dans OpenStreetMap"
     }
   },
   "home": { "hero": { "title": "Résidence Santos" } }
